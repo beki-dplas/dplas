@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>D+ | ዲፕላስ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:sans-serif;background:#f1f5f9;color:#0f172a;padding-bottom:76px}
+header{background:#0f172a;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:bold}.logo span{color:#10b981}
+.header-sub{font-size:11px;color:#cbd5e1}
+.container{max-width:520px;margin:0 auto;padding:12px}
+.page{display:none}.page.active{display:block}
+.search-box{width:100%;padding:11px 14px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px;margin-bottom:12px;background:#fff}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid #e2e8f0}
+.card-title{font-size:16px;font-weight:bold;margin:0 0 4px}
+.card-sub{font-size:14px;color:#475569;margin:0 0 10px}
+.btn{padding:9px 14px;border:none;border-radius:8px;font-size:13px;font-weight:bold;cursor:pointer}
+.btn-primary{background:#0f766e;color:#fff}
+.btn-outline{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
+.btn-danger{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
+.btn-full{width:100%;padding:12px;font-size:15px;margin-top:10px}
+.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:6px;background:#e0f2fe;color:#0369a1;font-weight:bold;margin-bottom:6px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#94a3b8;margin-right:4px}
+.dot.on{background:#10b981}
+.last-seen{font-size:12px;color:#475569;margin-bottom:8px}
+label{display:block;font-size:13px;font-weight:bold;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff}
+textarea{min-height:70px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:62px;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;align-items:center;z-index:20}
+.nav-btn{background:none;border:none;font-size:22px;color:#64748b;padding:8px 14px}
+.nav-btn.active{color:#0f766e}
+.nav-plus{background:#0f766e;color:#fff!important;border-radius:14px;padding:6px 16px;font-size:24px;font-weight:bold;line-height:1}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:30;padding:14px;overflow-y:auto}
+.modal.active{display:block}
+.modal-box{background:#fff;max-width:500px;margin:20px auto;border-radius:14px;padding:16px}
+.chat-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;height:260px;overflow-y:auto;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:80%;padding:8px 11px;border-radius:10px;font-size:14px;word-break:break-word}
+.msg.me{align-self:flex-end;background:#dcfce7;color:#064e3b}
+.msg.them{align-self:flex-start;background:#e2e8f0}
+.msg-meta{font-size:11px;text-align:right;margin-top:3px;color:#475569}
+.seen{color:#0284c7;font-weight:bold}
+.row{display:flex;gap:6px}
+.inbox-item{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;cursor:pointer}
+.err{color:#b91c1c;font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">D<span>+</span> | ዲፕላስ</div>
+    <div class="header-sub">የንግድ እና የአቅርቦት መገናኛ</div>
+  </div>
+  <div id="userChip" style="font-size:12px;color:#a7f3d0"></div>
+</header>
+
+<div class="container">
+  <div id="page-home" class="page active">
+    <input id="searchInput" class="search-box" type="text" placeholder="በምርት ስም፣ በፋብሪካ ወይም በአድራሻ ፈልግ..." />
+    <div id="feedList"></div>
+  </div>
+
+  <div id="page-post" class="page">
+    <div class="card">
+      <h3 style="margin-top:0">አዲስ ምርት / ፍላጎት ፖስት አድርግ</h3>
+      <label>የአካውንት ስም / የፋብሪካ ስም</label>
+      <input id="postOrg" type="text" maxlength="80" />
+      <label>ሚና</label>
+      <select id="postRole"></select>
+      <label>አጭር የምርት መግለጫ</label>
+      <input id="postShort" type="text" maxlength="120" placeholder="ለምሳሌ፦ ኦርጂናል የተፈጥሮ ዱቄት" />
+      <label>አድራሻ (ቦታ / ከተማ / ሀገር)</label>
+      <input id="postAddress" type="text" maxlength="120" />
+      <label>ስልክ ቁጥር</label>
+      <input id="postPhone" type="tel" placeholder="09... ወይም +2519..." />
+      <label>ሙሉ ዝርዝር መረጃ</label>
+      <textarea id="postFull" maxlength="1000" placeholder="ብዛት፣ የመረከቢያ ሁኔታ እና ተጨማሪ ማብራሪያ..."></textarea>
+      <div class="err" id="postErr"></div>
+      <button class="btn btn-primary btn-full" id="submitPostBtn">ፖስት አድርግ</button>
+    </div>
+  </div>
+
+  <div id="page-inbox" class="page">
+    <h3 style="margin-top:0">መልእክቶች (Inbox)</h3>
+    <div id="inboxList"></div>
+  </div>
+
+  <div id="page-me" class="page">
+    <div class="card" id="profileCard"></div>
+    <button class="btn btn-outline btn-full" id="signOutBtn" style="margin:0 0 12px">ውጣ (Sign out)</button>
+    <h4>የእኔ ፖስቶች</h4>
+    <div id="myPostsList"></div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-target="home">🏠</button>
+  <button class="nav-btn nav-plus" data-target="post">+</button>
+  <button class="nav-btn" data-target="inbox">💬</button>
+  <button class="nav-btn" data-target="me">👤</button>
+</nav>
+
+<!-- DETAILS -->
+<div id="detailModal" class="modal"><div class="modal-box">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span class="badge" id="mRole"></span>
+    <button class="btn btn-outline" id="closeDetailBtn">ዝጋ ✕</button>
+  </div>
+  <h3 id="mOrg" style="margin:6px 0 2px"></h3>
+  <div class="last-seen"><span class="dot" id="mDot"></span><span id="mLastSeen"></span></div>
+  <p id="mShort" style="font-weight:bold;margin:6px 0"></p>
+  <p id="mFull" style="font-size:14px;color:#334155"></p>
+  <p style="font-size:14px"><strong>አድራሻ፦</strong> <span id="mAddress"></span></p>
+  <p style="font-size:14px"><strong>ስልክ፦</strong> <span id="mPhone"></span></p>
+  <button class="btn btn-primary btn-full" id="openChatFromDetailBtn">💬 ቻት ጀምር</button>
+</div></div>
+
+<!-- CHAT -->
+<div id="chatModal" class="modal"><div class="modal-box">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <strong id="chatPartnerName"></strong>
+      <div class="last-seen" style="margin:0"><span class="dot" id="cDot"></span><span id="chatPartnerSeen"></span></div>
+    </div>
+    <button class="btn btn-outline" id="closeChatBtn">ተመለስ</button>
+  </div>
+  <div id="chatMessages" class="chat-box"></div>
+  <div class="row">
+    <input id="chatInput" type="text" maxlength="1000" placeholder="መልእክት ይጻፉ..." />
+    <button class="btn btn-primary" id="sendChatBtn">ላክ</button>
+  </div>
+</div></div>
+
+<!-- GOOGLE SIGN-IN -->
+<div id="authModal" class="modal"><div class="modal-box">
+  <h3 style="margin-top:0">ወደ D+ / ዲፕላስ ይግቡ</h3>
+  <p style="font-size:13px;color:#475569">ለመፖሰት ወይም ቻት ለማድረግ በ Google አካውንትዎ ይግቡ።</p>
+  <div class="err" id="authErr"></div>
+  <button class="btn btn-primary btn-full" id="googleBtn">G በ Google ይግቡ</button>
+  <button class="btn btn-outline btn-full" id="cancelAuthBtn">ቆይ፣ ዝርዝር ብቻ ልይ</button>
+</div></div>
+
+<!-- PROFILE SETUP (first login only) -->
+<div id="profileModal" class="modal"><div class="modal-box">
+  <h3 style="margin-top:0">መገለጫዎን ያጠናቅቁ</h3>
+  <label>ስም / የድርጅት ስም</label>
+  <input id="profName" type="text" maxlength="60" />
+  <label>ሚናዎን ይምረጡ</label>
+  <select id="profRole"></select>
+  <label>አድራሻ</label>
+  <input id="profAddress" type="text" maxlength="120" />
+  <div class="err" id="profErr"></div>
+  <button class="btn btn-primary btn-full" id="saveProfileBtn">አስቀምጥና ቀጥል</button>
+</div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, set, push, get, onValue, update, remove, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyDq29UDnn5BfsJaGzvgyQbKappQybalrW4",
+  authDomain: "d-plas.firebaseapp.com",
+  databaseURL: "https://d-plas-default-rtdb.firebaseio.com",
+  projectId: "d-plas",
+  storageBucket: "d-plas.firebasestorage.app",
+  messagingSenderId: "325356949763",
+  appId: "1:325356949763:web:67a6193f378c624d851936",
+  measurementId: "G-W2EZM0ZBSN"
+});
+const db = getDatabase(app);
+const auth = getAuth(app);
+
+const $ = id => document.getElementById(id);
+const ROLES = ["አምራች / ፋብሪካ", "የጅምላ አከፋፋይ", "አስረካቢ", "ተረካቢ / ግለሰብ"];
+["postRole", "profRole"].forEach(id => $(id).innerHTML = ROLES.map(r => `<option value="${r}">${r}</option>`).join(""));
+
+const pages = { home: $("page-home"), post: $("page-post"), inbox: $("page-inbox"), me: $("page-me") };
+const navBtns = document.querySelectorAll(".nav-btn");
+const chatModal = $("chatModal"), detailModal = $("detailModal");
+
+let me = null;
+let authUser = null;
+let posts = [];
+let inboxData = {};
+let pendingAction = null;
+let selectedPost = null;
+let chat = null;
+let presenceUnsub = null, inboxUnsub = null, detailUnsub = null;
+
+const escapeHtml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const hhmm = ts => { const d = new Date(ts || Date.now()); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+const roomId = (a, b) => [a, b].sort().join("_");
+
+function isValidPhone(p) {
+  const s = p.replace(/[\s-]/g, "");
+  return /^(\+251|251|0)?[79]\d{8}$/.test(s);
+}
+
+function seenText(p) {
+  if (!p) return { on: false, text: "—" };
+  if (p.online) return { on: true, text: "Online (በመስመር ላይ)" };
+  if (!p.lastSeen) return { on: false, text: "Offline" };
+  const d = new Date(p.lastSeen);
+  return { on: false, text: `ለመጨረሻ ጊዜ፦ ${d.toLocaleDateString()} ${hhmm(p.lastSeen)}` };
+}
+
+/* ---------- AUTH ---------- */
+function openAuth() { $("authErr").textContent = ""; $("authModal").classList.add("active"); }
+
+$("googleBtn").addEventListener("click", async () => {
+  const provider = new GoogleAuthProvider();
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (e) {
+    if (e.code === "auth/popup-blocked") return signInWithRedirect(auth, provider);
+    if (e.code !== "auth/popup-closed-by-user") $("authErr").textContent = "መግባት አልተሳካም (" + (e.code || "error") + ")። እንደገና ይሞክሩ።";
+  }
+});
+$("cancelAuthBtn").addEventListener("click", () => { $("authModal").classList.remove("active"); pendingAction = null; });
+
+onAuthStateChanged(auth, async user => {
+  authUser = user;
+  if (!user) {
+    me = null;
+    $("userChip").textContent = "";
+    inboxUnsub && inboxUnsub(); inboxUnsub = null;
+    presenceUnsub && presenceUnsub(); presenceUnsub = null;
+    inboxData = {};
+    return;
+  }
+  $("authModal").classList.remove("active");
+  const snap = await get(ref(db, `users/${user.uid}`));
+  if (snap.exists()) {
+    me = { uid: user.uid, ...snap.val() };
+    afterLogin();
+  } else {
+    $("profName").value = user.displayName || "";
+    $("profileModal").classList.add("active");
+  }
+});
+
+$("saveProfileBtn").addEventListener("click", async () => {
+  const name = $("profName").value.trim();
+  const role = $("profRole").value;
+  const address = $("profAddress").value.trim();
+  if (!name) { $("profErr").textContent = "እባክዎ ስም ያስገቡ።"; return; }
+  try {
+    await set(ref(db, `users/${authUser.uid}`), { name, role, address });
+    me = { uid: authUser.uid, name, role, address };
+    $("profileModal").classList.remove("active");
+    afterLogin();
+  } catch { $("profErr").textContent = "መገለጫውን ማስቀመጥ አልተቻለም።"; }
+});
+
+function afterLogin() {
+  $("userChip").textContent = me.name;
+  startPresence();
+  inboxUnsub && inboxUnsub();
+  inboxUnsub = onValue(ref(db, `userChats/${me.uid}`), s => {
+    inboxData = s.val() || {};
+    if (pages.inbox.classList.contains("active")) renderInbox();
+  });
+  if (pendingAction) { const fn = pendingAction; pendingAction = null; fn(); }
+}
+
+$("signOutBtn").addEventListener("click", async () => {
+  if (me) await set(ref(db, `presence/${me.uid}`), { online: false, lastSeen: serverTimestamp() }).catch(() => {});
+  await signOut(auth);
+  switchPage("home");
+});
+
+/* ---------- PRESENCE ---------- */
+function startPresence() {
+  presenceUnsub && presenceUnsub();
+  const pr = ref(db, `presence/${me.uid}`);
+  presenceUnsub = onValue(ref(db, ".info/connected"), async s => {
+    if (s.val() !== true) return;
+    await onDisconnect(pr).set({ online: false, lastSeen: serverTimestamp() });
+    set(pr, { online: true, lastSeen: serverTimestamp() });
+  });
+}
+
+/* ---------- NAVIGATION ---------- */
+function switchPage(target) {
+  if (target !== "home" && !me) {
+    pendingAction = () => switchPage(target);
+    openAuth();
+    return;
+  }
+  navBtns.forEach(b => b.classList.toggle("active", b.dataset.target === target));
+  Object.keys(pages).forEach(k => pages[k].classList.toggle("active", k === target));
+  if (target === "home") renderFeed();
+  if (target === "post") {
+    $("postOrg").value = me.name;
+    $("postRole").value = me.role;
+    $("postAddress").value = me.address || "";
+    $("postErr").textContent = "";
+  }
+  if (target === "inbox") renderInbox();
+  if (target === "me") renderProfile();
+}
+navBtns.forEach(b => b.addEventListener("click", () => switchPage(b.dataset.target)));
+
+/* ---------- POSTS ---------- */
+onValue(ref(db, "posts"), s => {
+  const data = s.val() || {};
+  posts = Object.entries(data).map(([id, p]) => ({ id, ...p })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  renderFeed();
+  if (pages.me.classList.contains("active") && me) renderProfile();
+});
+
+function renderFeed() {
+  const q = $("searchInput").value.trim().toLowerCase();
+  const list = posts.filter(p => !q || `${p.org} ${p.shortDesc} ${p.address} ${p.role}`.toLowerCase().includes(q));
+  const el = $("feedList");
+  el.innerHTML = "";
+  if (!list.length) {
+    el.innerHTML = `<div class="card"><p class="card-sub" style="margin:0">ምንም የሚዛመድ ፖስት አልተገኘም። የመጀመሪያውን ፖስት ለመጨመር + ይንኩ።</p></div>`;
+    return;
+  }
+  list.forEach(p => {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = `<h4 class="card-title">${escapeHtml(p.org)}</h4><p class="card-sub">${escapeHtml(p.shortDesc)}</p><button class="btn btn-primary">ለበለጠ መረጃ</button>`;
+    c.querySelector("button").addEventListener("click", () => openDetails(p));
+    el.appendChild(c);
+  });
+}
+$("searchInput").addEventListener("input", renderFeed);
+
+$("submitPostBtn").addEventListener("click", async () => {
+  const org = $("postOrg").value.trim();
+  const role = $("postRole").value;
+  const shortDesc = $("postShort").value.trim();
+  const address = $("postAddress").value.trim();
+  const phone = $("postPhone").value.trim();
+  const fullDesc = $("postFull").value.trim();
+  const err = $("postErr");
+  err.textContent = "";
+  if (!org || !shortDesc || !address) { err.textContent = "እባክዎ ስም፣ አጭር መግለጫ እና አድራሻ ያስገቡ።"; return; }
+  if (phone && !isValidPhone(phone)) { err.textContent = "ስልክ ቁጥሩ ትክክል አይደለም (ለምሳሌ 0911223344)።"; return; }
+  try {
+    await set(push(ref(db, "posts")), {
+      ownerUid: me.uid, org, role, shortDesc, address,
+      phone: phone || "በቻት ያነጋግሩ",
+      fullDesc: fullDesc || shortDesc,
+      createdAt: serverTimestamp()
+    });
+    $("postShort").value = ""; $("postFull").value = ""; $("postPhone").value = "";
+    switchPage("home");
+  } catch { err.textContent = "ፖስቱን ማስቀመጥ አልተቻለም።"; }
+});
+
+/* ---------- DETAILS ---------- */
+function openDetails(p) {
+  selectedPost = p;
+  $("mRole").textContent = p.role || "አባል";
+  $("mOrg").textContent = p.org || "";
+  $("mShort").textContent = p.shortDesc || "";
+  $("mFull").textContent = p.fullDesc || "";
+  $("mAddress").textContent = p.address || "";
+  $("mPhone").textContent = p.phone || "";
+  $("mLastSeen").textContent = "…";
+  detailUnsub && detailUnsub();
+  detailUnsub = onValue(ref(db, `presence/${p.ownerUid}`), s => {
+    const st = seenText(s.val());
+    $("mLastSeen").textContent = st.text;
+    $("mDot").classList.toggle("on", st.on);
+  });
+  detailModal.classList.add("active");
+}
+function closeDetails() { detailModal.classList.remove("active"); detailUnsub && detailUnsub(); detailUnsub = null; }
+$("closeDetailBtn").addEventListener("click", closeDetails);
+
+$("openChatFromDetailBtn").addEventListener("click", () => {
+  const p = selectedPost;
+  closeDetails();
+  const go = () => {
+    if (p.ownerUid === me.uid) { alert("ይህ የራስዎ ፖስት ነው።"); return; }
+    openChat(p.ownerUid, p.org);
+  };
+  if (!me) { pendingAction = go; openAuth(); return; }
+  go();
+});
+
+/* ---------- CHAT ---------- */
+function openChat(partnerUid, partnerName) {
+  closeChat();
+  const room = roomId(me.uid, partnerUid);
+  chat = { uid: partnerUid, name: partnerName, room, msgs: [] };
+  $("chatPartnerName").textContent = partnerName;
+  chatModal.classList.add("active");
+
+  chat.unsubSeen = onValue(ref(db, `presence/${partnerUid}`), s => {
+    const st = seenText(s.val());
+    $("chatPartnerSeen").textContent = st.text;
+    $("cDot").classList.toggle("on", st.on);
+  });
+
+  chat.unsubMsgs = onValue(ref(db, `chats/${room}/messages`), s => {
+    chat.msgs = Object.entries(s.val() || {}).map(([id, m]) => ({ id, ...m })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    renderChat();
+    const upd = {};
+    chat.msgs.forEach(m => { if (m.sender !== me.uid && !m.seen) upd[`chats/${room}/messages/${m.id}/seen`] = true; });
+    if (Object.keys(upd).length) update(ref(db), upd).catch(() => {});
+  });
+}
+
+function renderChat() {
+  const box = $("chatMessages");
+  box.innerHTML = "";
+  chat.msgs.forEach(m => {
+    const mine = m.sender === me.uid;
+    const d = document.createElement("div");
+    d.className = `msg ${mine ? "me" : "them"}`;
+    d.innerHTML = `<div>${escapeHtml(m.text)}</div><div class="msg-meta">${hhmm(m.createdAt)} ${mine ? `<span class="${m.seen ? "seen" : ""}">${m.seen ? "✓✓" : "✓"}</span>` : ""}</div>`;
+    box.appendChild(d);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+function closeChat() {
+  if (!chat) return;
+  chat.unsubMsgs && chat.unsubMsgs();
+  chat.unsubSeen && chat.unsubSeen();
+  chat = null;
+  chatModal.classList.remove("active");
+}
+$("closeChatBtn").addEventListener("click", closeChat);
+
+async function sendMessage() {
+  const input = $("chatInput");
+  const text = input.value.trim();
+  if (!text || !chat || !me) return;
+  const { room, uid: partnerUid, name: partnerName } = chat;
+  const key = push(ref(db, `chats/${room}/messages`)).key;
+  const preview = text.slice(0, 100);
+  input.value = "";
+  try {
+    await update(ref(db), {
+      [`chats/${room}/messages/${key}`]: { sender: me.uid, text, createdAt: serverTimestamp(), seen: false },
+      [`userChats/${me.uid}/${partnerUid}`]: { partnerName, lastText: preview, lastAt: serverTimestamp(), room },
+      [`userChats/${partnerUid}/${me.uid}`]: { partnerName: me.name, lastText: preview, lastAt: serverTimestamp(), room }
+    });
+  } catch { input.value = text; alert("መልእክቱ አልተላከም። እንደገና ይሞክሩ።"); }
+}
+$("sendChatBtn").addEventListener("click", sendMessage);
+$("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendMessage(); });
+
+/* ---------- INBOX ---------- */
+function renderInbox() {
+  const el = $("inboxList");
+  const items = Object.entries(inboxData).map(([uid, v]) => ({ uid, ...v })).sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0));
+  if (!items.length) {
+    el.innerHTML = `<div class="card"><p class="card-sub" style="margin:0">እስካሁን ምንም ውይይት የለም።</p></div>`;
+    return;
+  }
+  el.innerHTML = "";
+  items.forEach(it => {
+    const d = document.createElement("div");
+    d.className = "inbox-item";
+    d.innerHTML = `<div><strong>${escapeHtml(it.partnerName)}</strong><div style="font-size:13px;color:#475569;margin-top:3px">${escapeHtml(it.lastText)}</div></div><div style="font-size:12px;color:#0f766e">${hhmm(it.lastAt)}</div>`;
+    d.addEventListener("click", () => openChat(it.uid, it.partnerName));
+    el.appendChild(d);
+  });
+}
+
+/* ---------- MY ACCOUNT ---------- */
+function renderProfile() {
+  if (!me) return;
+  $("profileCard").innerHTML = `<span class="badge">${escapeHtml(me.role)}</span><h3 style="margin:6px 0">${escapeHtml(me.name)}</h3><p style="font-size:14px;margin:4px 0"><strong>አድራሻ፦</strong> ${escapeHtml(me.address || "አልተጠቀሰም")}</p>`;
+  const el = $("myPostsList");
+  const mine = posts.filter(p => p.ownerUid === me.uid);
+  if (!mine.length) {
+    el.innerHTML = `<div class="card"><p class="card-sub" style="margin:0">እስካሁን የለጠፉት ምርት የለም።</p></div>`;
+    return;
+  }
+  el.innerHTML = "";
+  mine.forEach(p => {
+    const d = document.createElement("div");
+    d.className = "card";
+    d.innerHTML = `<strong>${escapeHtml(p.org)}</strong><div class="card-sub" style="margin:4px 0 10px">${escapeHtml(p.shortDesc)}</div><button class="btn btn-danger">🗑 ሰርዝ</button>`;
+    d.querySelector("button").addEventListener("click", async () => {
+      if (confirm("ይህ ፖስት ይሰረዝ?")) await remove(ref(db, `posts/${p.id}`)).catch(() => alert("መሰረዝ አልተቻለም።"));
+    });
+    el.appendChild(d);
+  });
+}
+
+renderFeed();
+</script>
+</body>
+</html>
