@@ -4,6 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>D+ | ዲፕላስ</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0f172a" />
+<link rel="icon" href="icon-192.png" />
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:sans-serif;background:#f1f5f9;color:#0f172a;padding-bottom:76px}
@@ -42,28 +45,11 @@ textarea{min-height:70px}
 .msg-meta{font-size:11px;text-align:right;margin-top:3px;color:#475569}
 .seen{color:#0284c7;font-weight:bold}
 .row{display:flex;gap:6px}
-.inbox-item{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;cursor:pointer}
+.inbox-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;cursor:pointer}
 .err{color:#b91c1c;font-size:13px;margin-top:8px}
 </style>
-  <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#0f172a" />
-<link rel="icon" href="icon-192.png" />
-</head>
 </head>
 <body>
-  <script>
-window.addEventListener("error", function (e) {
-  var b = document.createElement("div");
-  b.style.cssText = "background:#fee2e2;color:#b91c1c;padding:12px;font-size:13px;margin:8px;border-radius:8px";
-  b.textContent = "ስህተት፦ " + (e.message || "unknown") + " — Chrome ን ያዘምኑ።";
-  document.body.insertBefore(b, document.body.firstChild);
-});
-</script>
-<script nomodule>
-window.addEventListener("load", function () {
-  document.body.insertAdjacentHTML("afterbegin", '<div style="background:#fee2e2;color:#b91c1c;padding:12px;margin:8px;border-radius:8px">ብሮውዘርዎ አሮጌ ነው። Chrome ን ያዘምኑ።</div>');
-});
-</script>
 <header>
   <div>
     <div class="logo">D<span>+</span> | ዲፕላስ</div>
@@ -105,6 +91,7 @@ window.addEventListener("load", function () {
 
   <div id="page-me" class="page">
     <div class="card" id="profileCard"></div>
+    <div id="adminBox"></div>
     <button class="btn btn-outline btn-full" id="signOutBtn" style="margin:0 0 12px">ውጣ (Sign out)</button>
     <h4>የእኔ ፖስቶች</h4>
     <div id="myPostsList"></div>
@@ -118,7 +105,6 @@ window.addEventListener("load", function () {
   <button class="nav-btn" data-target="me">👤</button>
 </nav>
 
-<!-- DETAILS -->
 <div id="detailModal" class="modal"><div class="modal-box">
   <div style="display:flex;justify-content:space-between;align-items:center">
     <span class="badge" id="mRole"></span>
@@ -133,7 +119,6 @@ window.addEventListener("load", function () {
   <button class="btn btn-primary btn-full" id="openChatFromDetailBtn">💬 ቻት ጀምር</button>
 </div></div>
 
-<!-- CHAT -->
 <div id="chatModal" class="modal"><div class="modal-box">
   <div style="display:flex;justify-content:space-between;align-items:center">
     <div>
@@ -149,7 +134,6 @@ window.addEventListener("load", function () {
   </div>
 </div></div>
 
-<!-- GOOGLE SIGN-IN -->
 <div id="authModal" class="modal"><div class="modal-box">
   <h3 style="margin-top:0">ወደ D+ / ዲፕላስ ይግቡ</h3>
   <p style="font-size:13px;color:#475569">ለመፖሰት ወይም ቻት ለማድረግ በ Google አካውንትዎ ይግቡ።</p>
@@ -158,7 +142,6 @@ window.addEventListener("load", function () {
   <button class="btn btn-outline btn-full" id="cancelAuthBtn">ቆይ፣ ዝርዝር ብቻ ልይ</button>
 </div></div>
 
-<!-- PROFILE SETUP (first login only) -->
 <div id="profileModal" class="modal"><div class="modal-box">
   <h3 style="margin-top:0">መገለጫዎን ያጠናቅቁ</h3>
   <label>ስም / የድርጅት ስም</label>
@@ -188,6 +171,7 @@ const app = initializeApp({
 });
 const db = getDatabase(app);
 const auth = getAuth(app);
+const ADMIN_UID = "VVoG38p2maZZwh1xm7pr3O7WVmz1";
 
 const $ = id => document.getElementById(id);
 const ROLES = ["አምራች / ፋብሪካ", "የጅምላ አከፋፋይ", "አስረካቢ", "ተረካቢ / ግለሰብ"];
@@ -197,42 +181,32 @@ const pages = { home: $("page-home"), post: $("page-post"), inbox: $("page-inbox
 const navBtns = document.querySelectorAll(".nav-btn");
 const chatModal = $("chatModal"), detailModal = $("detailModal");
 
-let me = null;
-let authUser = null;
-let posts = [];
-let inboxData = {};
-let pendingAction = null;
-let selectedPost = null;
-let chat = null;
-let presenceUnsub = null, inboxUnsub = null, detailUnsub = null;
+let me = null, authUser = null, posts = [], inboxData = {};
+let pendingAction = null, selectedPost = null, chat = null;
+let presenceUnsub = null, inboxUnsub = null, detailUnsub = null, bannedUnsub = null;
 
 const escapeHtml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hhmm = ts => { const d = new Date(ts || Date.now()); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
 const roomId = (a, b) => [a, b].sort().join("_");
-
-function isValidPhone(p) {
-  const s = p.replace(/[\s-]/g, "");
-  return /^(\+251|251|0)?[79]\d{8}$/.test(s);
-}
+const isAdmin = () => me && me.uid === ADMIN_UID;
+const isValidPhone = p => /^(\+251|251|0)?[79]\d{8}$/.test(p.replace(/[\s-]/g, ""));
 
 function seenText(p) {
   if (!p) return { on: false, text: "—" };
   if (p.online) return { on: true, text: "Online (በመስመር ላይ)" };
   if (!p.lastSeen) return { on: false, text: "Offline" };
-  const d = new Date(p.lastSeen);
-  return { on: false, text: `ለመጨረሻ ጊዜ፦ ${d.toLocaleDateString()} ${hhmm(p.lastSeen)}` };
+  return { on: false, text: `ለመጨረሻ ጊዜ፦ ${new Date(p.lastSeen).toLocaleDateString()} ${hhmm(p.lastSeen)}` };
 }
 
-/* ---------- AUTH ---------- */
+/* AUTH */
 function openAuth() { $("authErr").textContent = ""; $("authModal").classList.add("active"); }
 
 $("googleBtn").addEventListener("click", async () => {
   const provider = new GoogleAuthProvider();
-  try {
-    await signInWithPopup(auth, provider);
-  } catch (e) {
+  try { await signInWithPopup(auth, provider); }
+  catch (e) {
     if (e.code === "auth/popup-blocked") return signInWithRedirect(auth, provider);
-    if (e.code !== "auth/popup-closed-by-user") $("authErr").textContent = "መግባት አልተሳካም (" + (e.code || "error") + ")። እንደገና ይሞክሩ።";
+    if (e.code !== "auth/popup-closed-by-user") $("authErr").textContent = "መግባት አልተሳካም (" + (e.code || "error") + ")።";
   }
 });
 $("cancelAuthBtn").addEventListener("click", () => { $("authModal").classList.remove("active"); pendingAction = null; });
@@ -240,28 +214,19 @@ $("cancelAuthBtn").addEventListener("click", () => { $("authModal").classList.re
 onAuthStateChanged(auth, async user => {
   authUser = user;
   if (!user) {
-    me = null;
-    $("userChip").textContent = "";
-    inboxUnsub && inboxUnsub(); inboxUnsub = null;
-    presenceUnsub && presenceUnsub(); presenceUnsub = null;
-    inboxData = {};
+    me = null; $("userChip").textContent = ""; $("adminBox").innerHTML = "";
+    [inboxUnsub, presenceUnsub, bannedUnsub].forEach(u => u && u());
+    inboxUnsub = presenceUnsub = bannedUnsub = null; inboxData = {};
     return;
   }
   $("authModal").classList.remove("active");
   const snap = await get(ref(db, `users/${user.uid}`));
-  if (snap.exists()) {
-    me = { uid: user.uid, ...snap.val() };
-    afterLogin();
-  } else {
-    $("profName").value = user.displayName || "";
-    $("profileModal").classList.add("active");
-  }
+  if (snap.exists()) { me = { uid: user.uid, ...snap.val() }; afterLogin(); }
+  else { $("profName").value = user.displayName || ""; $("profileModal").classList.add("active"); }
 });
 
 $("saveProfileBtn").addEventListener("click", async () => {
-  const name = $("profName").value.trim();
-  const role = $("profRole").value;
-  const address = $("profAddress").value.trim();
+  const name = $("profName").value.trim(), role = $("profRole").value, address = $("profAddress").value.trim();
   if (!name) { $("profErr").textContent = "እባክዎ ስም ያስገቡ።"; return; }
   try {
     await set(ref(db, `users/${authUser.uid}`), { name, role, address });
@@ -279,6 +244,8 @@ function afterLogin() {
     inboxData = s.val() || {};
     if (pages.inbox.classList.contains("active")) renderInbox();
   });
+  bannedUnsub && bannedUnsub();
+  bannedUnsub = onValue(ref(db, `banned/${me.uid}`), s => { me.banned = s.exists(); });
   if (pendingAction) { const fn = pendingAction; pendingAction = null; fn(); }
 }
 
@@ -288,7 +255,7 @@ $("signOutBtn").addEventListener("click", async () => {
   switchPage("home");
 });
 
-/* ---------- PRESENCE ---------- */
+/* PRESENCE */
 function startPresence() {
   presenceUnsub && presenceUnsub();
   const pr = ref(db, `presence/${me.uid}`);
@@ -299,31 +266,24 @@ function startPresence() {
   });
 }
 
-/* ---------- NAVIGATION ---------- */
+/* NAVIGATION */
 function switchPage(target) {
-  if (target !== "home" && !me) {
-    pendingAction = () => switchPage(target);
-    openAuth();
-    return;
-  }
+  if (target !== "home" && !me) { pendingAction = () => switchPage(target); openAuth(); return; }
   navBtns.forEach(b => b.classList.toggle("active", b.dataset.target === target));
   Object.keys(pages).forEach(k => pages[k].classList.toggle("active", k === target));
   if (target === "home") renderFeed();
   if (target === "post") {
-    $("postOrg").value = me.name;
-    $("postRole").value = me.role;
-    $("postAddress").value = me.address || "";
-    $("postErr").textContent = "";
+    $("postOrg").value = me.name; $("postRole").value = me.role;
+    $("postAddress").value = me.address || ""; $("postErr").textContent = "";
   }
   if (target === "inbox") renderInbox();
   if (target === "me") renderProfile();
 }
 navBtns.forEach(b => b.addEventListener("click", () => switchPage(b.dataset.target)));
 
-/* ---------- POSTS ---------- */
+/* POSTS */
 onValue(ref(db, "posts"), s => {
-  const data = s.val() || {};
-  posts = Object.entries(data).map(([id, p]) => ({ id, ...p })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  posts = Object.entries(s.val() || {}).map(([id, p]) => ({ id, ...p })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   renderFeed();
   if (pages.me.classList.contains("active") && me) renderProfile();
 });
@@ -333,10 +293,7 @@ function renderFeed() {
   const list = posts.filter(p => !q || `${p.org} ${p.shortDesc} ${p.address} ${p.role}`.toLowerCase().includes(q));
   const el = $("feedList");
   el.innerHTML = "";
-  if (!list.length) {
-    el.innerHTML = `<div class="card"><p class="card-sub" style="margin:0">ምንም የሚዛመድ ፖስት አልተገኘም። የመጀመሪያውን ፖስት ለመጨመር + ይንኩ።</p></div>`;
-    return;
-  }
+  if (!list.length) { el.innerHTML = `<div class="card"><p class="card-sub" style="margin:0">ምንም የሚዛመድ ፖስት አልተገኘም። የመጀመሪያውን ፖስት ለመጨመር + ይንኩ።</p></div>`; return; }
   list.forEach(p => {
     const c = document.createElement("div");
     c.className = "card";
@@ -348,43 +305,34 @@ function renderFeed() {
 $("searchInput").addEventListener("input", renderFeed);
 
 $("submitPostBtn").addEventListener("click", async () => {
-  const org = $("postOrg").value.trim();
-  const role = $("postRole").value;
-  const shortDesc = $("postShort").value.trim();
-  const address = $("postAddress").value.trim();
-  const phone = $("postPhone").value.trim();
-  const fullDesc = $("postFull").value.trim();
+  const org = $("postOrg").value.trim(), role = $("postRole").value, shortDesc = $("postShort").value.trim();
+  const address = $("postAddress").value.trim(), phone = $("postPhone").value.trim(), fullDesc = $("postFull").value.trim();
   const err = $("postErr");
   err.textContent = "";
+  if (me.banned) { err.textContent = "አካውንትዎ ታግዷል።"; return; }
   if (!org || !shortDesc || !address) { err.textContent = "እባክዎ ስም፣ አጭር መግለጫ እና አድራሻ ያስገቡ።"; return; }
   if (phone && !isValidPhone(phone)) { err.textContent = "ስልክ ቁጥሩ ትክክል አይደለም (ለምሳሌ 0911223344)።"; return; }
   try {
     await set(push(ref(db, "posts")), {
       ownerUid: me.uid, org, role, shortDesc, address,
-      phone: phone || "በቻት ያነጋግሩ",
-      fullDesc: fullDesc || shortDesc,
-      createdAt: serverTimestamp()
+      phone: phone || "በቻት ያነጋግሩ", fullDesc: fullDesc || shortDesc, createdAt: serverTimestamp()
     });
     $("postShort").value = ""; $("postFull").value = ""; $("postPhone").value = "";
     switchPage("home");
   } catch { err.textContent = "ፖስቱን ማስቀመጥ አልተቻለም።"; }
 });
 
-/* ---------- DETAILS ---------- */
+/* DETAILS */
 function openDetails(p) {
   selectedPost = p;
-  $("mRole").textContent = p.role || "አባል";
-  $("mOrg").textContent = p.org || "";
-  $("mShort").textContent = p.shortDesc || "";
-  $("mFull").textContent = p.fullDesc || "";
-  $("mAddress").textContent = p.address || "";
-  $("mPhone").textContent = p.phone || "";
+  $("mRole").textContent = p.role || "አባል"; $("mOrg").textContent = p.org || "";
+  $("mShort").textContent = p.shortDesc || ""; $("mFull").textContent = p.fullDesc || "";
+  $("mAddress").textContent = p.address || ""; $("mPhone").textContent = p.phone || "";
   $("mLastSeen").textContent = "…";
   detailUnsub && detailUnsub();
   detailUnsub = onValue(ref(db, `presence/${p.ownerUid}`), s => {
     const st = seenText(s.val());
-    $("mLastSeen").textContent = st.text;
-    $("mDot").classList.toggle("on", st.on);
+    $("mLastSeen").textContent = st.text; $("mDot").classList.toggle("on", st.on);
   });
   detailModal.classList.add("active");
 }
@@ -402,20 +350,17 @@ $("openChatFromDetailBtn").addEventListener("click", () => {
   go();
 });
 
-/* ---------- CHAT ---------- */
+/* CHAT */
 function openChat(partnerUid, partnerName) {
   closeChat();
   const room = roomId(me.uid, partnerUid);
   chat = { uid: partnerUid, name: partnerName, room, msgs: [] };
   $("chatPartnerName").textContent = partnerName;
   chatModal.classList.add("active");
-
   chat.unsubSeen = onValue(ref(db, `presence/${partnerUid}`), s => {
     const st = seenText(s.val());
-    $("chatPartnerSeen").textContent = st.text;
-    $("cDot").classList.toggle("on", st.on);
+    $("chatPartnerSeen").textContent = st.text; $("cDot").classList.toggle("on", st.on);
   });
-
   chat.unsubMsgs = onValue(ref(db, `chats/${room}/messages`), s => {
     chat.msgs = Object.entries(s.val() || {}).map(([id, m]) => ({ id, ...m })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
     renderChat();
@@ -440,20 +385,17 @@ function renderChat() {
 
 function closeChat() {
   if (!chat) return;
-  chat.unsubMsgs && chat.unsubMsgs();
-  chat.unsubSeen && chat.unsubSeen();
-  chat = null;
-  chatModal.classList.remove("active");
+  chat.unsubMsgs && chat.unsubMsgs(); chat.unsubSeen && chat.unsubSeen();
+  chat = null; chatModal.classList.remove("active");
 }
 $("closeChatBtn").addEventListener("click", closeChat);
 
 async function sendMessage() {
-  const input = $("chatInput");
-  const text = input.value.trim();
+  const input = $("chatInput"), text = input.value.trim();
   if (!text || !chat || !me) return;
+  if (me.banned) { alert("አካውንትዎ ታግዷል።"); return; }
   const { room, uid: partnerUid, name: partnerName } = chat;
-  const key = push(ref(db, `chats/${room}/messages`)).key;
-  const preview = text.slice(0, 100);
+  const key = push(ref(db, `chats/${room}/messages`)).key, preview = text.slice(0, 100);
   input.value = "";
   try {
     await update(ref(db), {
@@ -466,14 +408,11 @@ async function sendMessage() {
 $("sendChatBtn").addEventListener("click", sendMessage);
 $("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendMessage(); });
 
-/* ---------- INBOX ---------- */
+/* INBOX */
 function renderInbox() {
   const el = $("inboxList");
   const items = Object.entries(inboxData).map(([uid, v]) => ({ uid, ...v })).sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0));
-  if (!items.length) {
-    el.innerHTML = `<div class="card"><p class="card-sub" style="margin:0">እስካሁን ምንም ውይይት የለም።</p></div>`;
-    return;
-  }
+  if (!items.length) { el.innerHTML = `<div class="card"><p class="card-sub" style="margin:0">እስካሁን ምንም ውይይት የለም።</p></div>`; return; }
   el.innerHTML = "";
   items.forEach(it => {
     const d = document.createElement("div");
@@ -484,16 +423,16 @@ function renderInbox() {
   });
 }
 
-/* ---------- MY ACCOUNT ---------- */
+/* MY ACCOUNT */
 function renderProfile() {
   if (!me) return;
   $("profileCard").innerHTML = `<span class="badge">${escapeHtml(me.role)}</span><h3 style="margin:6px 0">${escapeHtml(me.name)}</h3><p style="font-size:14px;margin:4px 0"><strong>አድራሻ፦</strong> ${escapeHtml(me.address || "አልተጠቀሰም")}</p>`;
-  const el = $("myPostsList");
-  const mine = posts.filter(p => p.ownerUid === me.uid);
-  if (!mine.length) {
-    el.innerHTML = `<div class="card"><p class="card-sub" style="margin:0">እስካሁን የለጠፉት ምርት የለም።</p></div>`;
-    return;
+  if (isAdmin() && !$("adminBox").innerHTML) {
+    $("adminBox").innerHTML = `<button class="btn btn-primary btn-full" id="adminOpen" style="margin:0 0 10px">👑 የአስተዳዳሪ ፓነል</button>`;
+    $("adminOpen").addEventListener("click", openAdmin);
   }
+  const el = $("myPostsList"), mine = posts.filter(p => p.ownerUid === me.uid);
+  if (!mine.length) { el.innerHTML = `<div class="card"><p class="card-sub" style="margin:0">እስካሁን የለጠፉት ምርት የለም።</p></div>`; return; }
   el.innerHTML = "";
   mine.forEach(p => {
     const d = document.createElement("div");
@@ -506,9 +445,51 @@ function renderProfile() {
   });
 }
 
+/* ADMIN PANEL */
+async function openAdmin() {
+  if (!isAdmin()) return;
+  const box = $("adminBox");
+  try {
+    const [us, bs] = await Promise.all([get(ref(db, "users")), get(ref(db, "banned"))]);
+    const users = Object.entries(us.val() || {}).filter(([u]) => u !== ADMIN_UID), banned = bs.val() || {};
+    box.innerHTML = `<div class="card"><h3 style="margin:0 0 6px">👑 አስተዳዳሪ</h3><div class="card-sub">ተጠቃሚዎች፦ ${users.length} · ፖስቶች፦ ${posts.length} · የታገዱ፦ ${Object.keys(banned).length}</div><h4 style="margin:10px 0 6px">ተጠቃሚዎች</h4><div id="admUsers"></div><h4 style="margin:10px 0 6px">ሁሉም ፖስቶች</h4><div id="admPosts"></div></div>`;
+    const au = $("admUsers"), ap = $("admPosts");
+    if (!users.length) au.innerHTML = `<div class="card-sub">ገና ሌላ ተጠቃሚ የለም።</div>`;
+    users.forEach(([uid, u]) => {
+      const b = !!banned[uid], d = document.createElement("div");
+      d.className = "inbox-item"; d.style.cursor = "default";
+      d.innerHTML = `<div><strong>${escapeHtml(u.name)}</strong>${b ? " 🚫" : ""}<div style="font-size:12px;color:#475569">${escapeHtml(u.role)} · ${escapeHtml(u.address || "")}</div></div><button class="btn ${b ? "btn-outline" : "btn-danger"}">${b ? "አንሳ" : "አግድ"}</button>`;
+      d.querySelector("button").addEventListener("click", async () => {
+        try {
+          if (b) await remove(ref(db, `banned/${uid}`));
+          else {
+            if (!confirm(`${u.name} ይታገድ? ፖስቶቹም ይሰረዛሉ።`)) return;
+            const upd = { [`banned/${uid}`]: true };
+            posts.filter(p => p.ownerUid === uid).forEach(p => upd[`posts/${p.id}`] = null);
+            await update(ref(db), upd);
+          }
+          openAdmin();
+        } catch { alert("አልተሳካም።"); }
+      });
+      au.appendChild(d);
+    });
+    if (!posts.length) ap.innerHTML = `<div class="card-sub">ምንም ፖስት የለም።</div>`;
+    posts.forEach(p => {
+      const d = document.createElement("div");
+      d.className = "inbox-item"; d.style.cursor = "default";
+      d.innerHTML = `<div><strong>${escapeHtml(p.org)}</strong><div style="font-size:12px;color:#475569">${escapeHtml(p.shortDesc)}</div></div><button class="btn btn-danger">🗑</button>`;
+      d.querySelector("button").addEventListener("click", async () => {
+        if (!confirm("ይህ ፖስት ይሰረዝ?")) return;
+        try { await remove(ref(db, `posts/${p.id}`)); openAdmin(); } catch { alert("አልተሳካም።"); }
+      });
+      ap.appendChild(d);
+    });
+  } catch { alert("የአስተዳዳሪ ዳታ መጫን አልተቻለም። Rules መታተማቸውን ያረጋግጡ።"); }
+}
+
 renderFeed();
 </script>
-  <script>
+<script>
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(function () {});
 }
