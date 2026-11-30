@@ -45,8 +45,25 @@ textarea{min-height:70px}
 .inbox-item{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;cursor:pointer}
 .err{color:#b91c1c;font-size:13px;margin-top:8px}
 </style>
+  <link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0f172a" />
+<link rel="icon" href="icon-192.png" />
+</head>
 </head>
 <body>
+  <script>
+window.addEventListener("error", function (e) {
+  var b = document.createElement("div");
+  b.style.cssText = "background:#fee2e2;color:#b91c1c;padding:12px;font-size:13px;margin:8px;border-radius:8px";
+  b.textContent = "ስህተት፦ " + (e.message || "unknown") + " — Chrome ን ያዘምኑ።";
+  document.body.insertBefore(b, document.body.firstChild);
+});
+</script>
+<script nomodule>
+window.addEventListener("load", function () {
+  document.body.insertAdjacentHTML("afterbegin", '<div style="background:#fee2e2;color:#b91c1c;padding:12px;margin:8px;border-radius:8px">ብሮውዘርዎ አሮጌ ነው። Chrome ን ያዘምኑ።</div>');
+});
+</script>
 <header>
   <div>
     <div class="logo">D<span>+</span> | ዲፕላስ</div>
@@ -490,6 +507,11 @@ function renderProfile() {
 }
 
 renderFeed();
+</script>
+  <script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(function () {});
+}
 </script>
 </body>
 </html>
