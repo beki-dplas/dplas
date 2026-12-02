@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="am">
 <head>
+  <script>
+(function () {
+  var LAUNCH = Date.UTC(2027, 2, 9, 21, 0, 0);
+  try {
+    if (new URLSearchParams(location.search).get("preview") === "dplas-k7q2x") localStorage.setItem("dplas_preview", "1");
+    if (Date.now() >= LAUNCH || localStorage.getItem("dplas_preview") === "1") return;
+  } catch (e) { if (Date.now() >= LAUNCH) return; }
+  location.replace("soon.html");
+})();
+</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>D+ | ዲፕላስ</title>
