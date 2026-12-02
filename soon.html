@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>D+ | ዲፕላስ — በቅርብ ቀን</title>
+<meta name="theme-color" content="#0f172a" />
+<link rel="icon" href="icon-192.png" />
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:sans-serif;background:#0f172a;color:#fff;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:28px 18px 40px;text-align:center}
+.logo{font-size:34px;font-weight:bold}.logo span{color:#10b981}
+.tag{color:#cbd5e1;font-size:14px;margin-top:4px}
+h1{font-size:22px;margin:26px 0 6px}
+.date{color:#a7f3d0;font-size:15px}
+.date small{display:block;color:#94a3b8;font-size:12px;margin-top:2px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0}
+.t{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:12px 4px}
+.t b{display:block;font-size:28px;color:#10b981}
+.t span{font-size:12px;color:#cbd5e1}
+.perk{background:#064e3b;border:1px solid #10b981;border-radius:12px;padding:14px;font-size:14px;line-height:1.6;margin-bottom:16px;text-align:left}
+.card{background:#fff;color:#0f172a;border-radius:14px;padding:16px;text-align:left}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff}
+.btn{width:100%;padding:13px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:15px;font-weight:bold;margin-top:14px;cursor:pointer}
+.btn.alt{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
+.btn:disabled{opacity:.6}
+.err{color:#b91c1c;font-size:13px;margin-top:8px}
+.warn{color:#fca5a5;font-size:13px;margin-top:14px}
+.item{padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">D<span>+</span> | ዲፕላስ</div>
+  <div class="tag">የንግድ እና የአቅርቦት መገናኛ</div>
+  <h1>በቅርብ ቀን ይከፈታል</h1>
+  <div class="date">መጋቢት 1 ቀን 2019 ዓ.ም.<small>(ማርች 10፣ 2027)</small></div>
+
+  <div class="timer">
+    <div class="t"><b id="tD">--</b><span>ቀን</span></div>
+    <div class="t"><b id="tH">--</b><span>ሰዓት</span></div>
+    <div class="t"><b id="tM">--</b><span>ደቂቃ</span></div>
+    <div class="t"><b id="tS">--</b><span>ሰከንድ</span></div>
+  </div>
+
+  <div class="perk">🏭 ከመክፈቻው በፊት ከተመዘገቡ <b>የመጀመሪያዎቹ 50 ፋብሪካዎች</b> ነጻ የተረጋገጠ ✅ ምልክት ያገኛሉ።</div>
+
+  <div class="card">
+    <div id="form">
+      <h3 style="margin:0">አሁን ይመዝገቡ</h3>
+      <label>ስም</label>
+      <input id="name" type="text" maxlength="60" />
+      <label>ስልክ ቁጥር</label>
+      <input id="phone" type="tel" placeholder="09..." />
+      <label>የአባልነት ዓይነት</label>
+      <select id="type"></select>
+      <div class="err" id="err"></div>
+      <button class="btn" id="regBtn">✅ ተመዝገብ</button>
+    </div>
+    <div id="done" style="display:none;text-align:center">
+      <div style="font-size:40px">🎉</div>
+      <h3 style="margin:6px 0">ተመዝግበዋል!</h3>
+      <p style="margin:0;font-size:14px">ዲፕላስ ሲከፈት እናሳውቅዎታለን። ለጓደኞችዎም ያጋሩ።</p>
+    </div>
+    <button class="btn alt" id="shareBtn">📤 ለጓደኛ አጋራ</button>
+  </div>
+
+  <div class="warn" id="warn"></div>
+
+  <div class="card" id="admin" style="display:none;margin-top:16px">
+    <h3 style="margin:0 0 8px">👑 አስተዳዳሪ</h3>
+    <div class="err" id="adminMsg"></div>
+    <button class="btn" id="adminLogin">G በ Google ይግቡ</button>
+    <div id="adminData" style="display:none">
+      <div id="adminSum" style="font-size:14px;margin:8px 0"></div>
+      <div id="adminList"></div>
+      <button class="btn alt" id="copyBtn">📋 ሁሉንም ቅዳ</button>
+      <textarea id="copyBox" readonly rows="5" style="margin-top:8px"></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var LAUNCH = Date.UTC(2027, 2, 9, 21, 0, 0);
+  function g(i) { return document.getElementById(i); }
+  function tick() {
+    var d = LAUNCH - Date.now();
+    if (d <= 0) { location.replace("index.html"); return; }
+    var s = Math.floor(d / 1000);
+    g("tD").textContent = Math.floor(s / 86400);
+    g("tH").textContent = Math.floor(s % 86400 / 3600);
+    g("tM").textContent = Math.floor(s % 3600 / 60);
+    g("tS").textContent = s % 60;
+  }
+  tick(); setInterval(tick, 1000);
+  g("shareBtn").onclick = function () {
+    var url = location.href.split("#")[0].replace(/soon\.html.*$/, "");
+    var text = "ዲፕላስ (D+) — የንግድ እና የአቅርቦት መገናኛ። መጋቢት 1 ይከፈታል፤ አሁን ይመዝገቡ።";
+    if (navigator.share) { navigator.share({ title: "D+ ዲፕላስ", text: text, url: url }).catch(function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(text + " " + url).then(function () { alert("ሊንኩ ተቀድቷል።"); }); }
+    else { prompt("ሊንኩን ይቅዱ፦", text + " " + url); }
+  };
+  setTimeout(function () {
+    if (!window.__dpReady) g("warn").textContent = "ምዝገባው አልተጫነም። በChrome ይክፈቱ ወይም Chrome ን ያዘምኑ።";
+  }, 6000);
+})();
+</script>
+<script nomodule>document.getElementById("warn").textContent = "ብሮውዘርዎ አሮጌ ነው። Chrome ን ያዘምኑ።";</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, set, get, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+window.__dpReady = true;
+const app = initializeApp({
+  apiKey: "AIzaSyDq29UDnn5BfsJaGzvgyQbKappQybalrW4",
+  authDomain: "d-plas.firebaseapp.com",
+  databaseURL: "https://d-plas-default-rtdb.firebaseio.com",
+  projectId: "d-plas",
+  storageBucket: "d-plas.firebasestorage.app",
+  messagingSenderId: "325356949763",
+  appId: "1:325356949763:web:67a6193f378c624d851936",
+  measurementId: "G-W2EZM0ZBSN"
+});
+const db = getDatabase(app), auth = getAuth(app);
+const ADMIN_UID = "VVoG38p2maZZwh1xm7pr3O7WVmz1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+["አምራች / ፋብሪካ", "የጅምላ አከፋፋይ", "አስረካቢ", "ተረካቢ / ገዢ"].forEach(t => $("type").add(new Option(t, t)));
+
+function normPhone(p) {
+  let s = p.replace(/[\s-]/g, "");
+  if (s.startsWith("+")) s = s.slice(1);
+  if (s.startsWith("0")) s = "251" + s.slice(1);
+  else if (/^[79]\d{8}$/.test(s)) s = "251" + s;
+  return /^251[79]\d{8}$/.test(s) ? s : null;
+}
+
+$("regBtn").addEventListener("click", async () => {
+  const name = $("name").value.trim(), type = $("type").value, key = normPhone($("phone").value);
+  const err = $("err");
+  err.textContent = "";
+  if (!name) { err.textContent = "እባክዎ ስም ያስገቡ።"; return; }
+  if (!key) { err.textContent = "ስልክ ቁጥሩ ትክክል አይደለም (ለምሳሌ 0911223344)።"; return; }
+  $("regBtn").disabled = true;
+  try {
+    await set(ref(db, "waitlist/" + key), { name, phone: key, type, createdAt: serverTimestamp() });
+    $("form").style.display = "none";
+    $("done").style.display = "block";
+  } catch (e) {
+    err.textContent = /permission/i.test((e && (e.code || e.message)) || "") ? "ይህ ስልክ ቁጥር ቀድሞ ተመዝግቧል።" : "ምዝገባው አልተሳካም። እንደገና ይሞክሩ።";
+    $("regBtn").disabled = false;
+  }
+});
+
+/* ADMIN: open soon.html#admin */
+if (location.hash === "#admin") $("admin").style.display = "block";
+$("adminLogin").addEventListener("click", () => signInWithPopup(auth, new GoogleAuthProvider()).catch(() => {}));
+onAuthStateChanged(auth, async u => {
+  if (location.hash !== "#admin" || !u) return;
+  if (u.uid !== ADMIN_UID) { $("adminMsg").textContent = "ይህ አካውንት አስተዳዳሪ አይደለም።"; return; }
+  $("adminLogin").style.display = "none";
+  try {
+    const s = await get(ref(db, "waitlist"));
+    const rows = Object.values(s.val() || {}).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    const by = {};
+    rows.forEach(r => by[r.type] = (by[r.type] || 0) + 1);
+    $("adminSum").textContent = "ጠቅላላ፦ " + rows.length + " · " + Object.keys(by).map(k => k + "፦ " + by[k]).join(" · ");
+    $("adminList").innerHTML = rows.map(r => `<div class="item"><b>${esc(r.name)}</b> · ${esc(r.type)}<br><a href="tel:+${esc(r.phone)}">0${esc(String(r.phone).slice(3))}</a> · ${new Date(r.createdAt).toLocaleDateString()}</div>`).join("");
+    $("copyBox").value = rows.map(r => r.name + ", 0" + String(r.phone).slice(3) + ", " + r.type).join("\n");
+    $("adminData").style.display = "block";
+  } catch { $("adminMsg").textContent = "ዳታ መጫን አልተቻለም። Rules መታተማቸውን ያረጋግጡ።"; }
+});
+$("copyBtn").addEventListener("click", () => { $("copyBox").select(); document.execCommand("copy"); });
+</script>
+</body>
+</html>
