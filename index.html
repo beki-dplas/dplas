@@ -1,12 +1,7 @@
 <!DOCTYPE html>
 <html lang="am">
 <head>
-  <meta name="description" content="D+ ዲፕላስ — የፋብሪካዎች፣ የአከፋፋዮችና የገዢዎች የንግድ መገናኛ። አሁን ይመዝገቡ።" />
-<meta property="og:title" content="D+ ዲፕላስ — የንግድ እና የአቅርቦት መገናኛ" />
-<meta property="og:description" content="መጋቢት 1 ይከፈታል። የመጀመሪያዎቹ 50 ፋብሪካዎች ነጻ የተረጋገጠ ምልክት ያገኛሉ።" />
-<meta property="og:image" content="https://beki-dplas.github.io/dplas/icon-512.png" />
-<meta property="og:type" content="website" />
-  <script>
+<script>
 (function () {
   var LAUNCH = Date.UTC(2027, 2, 9, 21, 0, 0);
   try {
@@ -18,41 +13,56 @@
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>D+ | ዲፕላስ</title>
+<title>D+/Dplas — የንግድ አቅርቦት መገናኛ</title>
+<meta name="description" content="D+/Dplas — የፋብሪካዎች፣ የአከፋፋዮችና የገዢዎች የንግድ መገናኛ።" />
+<meta property="og:title" content="D+/Dplas — የንግድ አቅርቦት መገናኛ" />
+<meta property="og:description" content="ምርትዎን በነጻ ያስተዋውቁ፤ ገዢዎችን በቀጥታ ያግኙ።" />
+<meta property="og:image" content="https://dplas-et.github.io/icon-512.png" />
+<meta property="og:type" content="website" />
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#0f172a" />
 <link rel="icon" href="icon-192.png" />
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:sans-serif;background:#f1f5f9;color:#0f172a;padding-bottom:76px}
-header{background:#0f172a;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:20px;font-weight:bold}.logo span{color:#10b981}
-.header-sub{font-size:11px;color:#cbd5e1}
+body{margin:0;font-family:sans-serif;background:#eef2f7;color:#0f172a;padding-bottom:84px}
+header{background:#0f172a;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10;text-align:center}
+.logo{font-size:26px;font-weight:bold}.logo span{color:#10b981}
+.header-sub{font-size:12px;color:#cbd5e1;margin-top:2px}
 .container{max-width:520px;margin:0 auto;padding:12px}
 .page{display:none}.page.active{display:block}
-.search-box{width:100%;padding:11px 14px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px;margin-bottom:12px;background:#fff}
-.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid #e2e8f0}
-.card-title{font-size:16px;font-weight:bold;margin:0 0 4px}
+.sbox{position:relative;margin-bottom:12px}
+.sbox input{padding-right:44px;border-radius:24px}
+.sbox svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#64748b}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid #e2e8f0;position:relative}
+.card-title{font-size:16px;font-weight:bold;margin:0 0 4px;padding-right:34px}
 .card-sub{font-size:14px;color:#475569;margin:0 0 10px}
+.empty{text-align:center;padding:30px 16px}
+.empty p{font-size:15px;line-height:1.6;margin:10px 0 0}
 .btn{padding:9px 14px;border:none;border-radius:8px;font-size:13px;font-weight:bold;cursor:pointer}
 .btn-primary{background:#0f766e;color:#fff}
 .btn-outline{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
 .btn-danger{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
 .btn-full{width:100%;padding:12px;font-size:15px;margin-top:10px}
+.bm{position:absolute;top:10px;right:10px;background:none;border:0;padding:4px;cursor:pointer}
 .badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:6px;background:#e0f2fe;color:#0369a1;font-weight:bold;margin-bottom:6px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#94a3b8;margin-right:4px}
 .dot.on{background:#10b981}
 .last-seen{font-size:12px;color:#475569;margin-bottom:8px}
 label{display:block;font-size:13px;font-weight:bold;margin:10px 0 4px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;background:#fff}
 textarea{min-height:70px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:62px;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;align-items:center;z-index:20}
-.nav-btn{background:none;border:none;font-size:22px;color:#64748b;padding:8px 14px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:#fff;border-top:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;z-index:20}
+.nav-btn{background:none;border:none;color:#64748b;height:64px;display:flex;align-items:center;justify-content:center}
 .nav-btn.active{color:#0f766e}
-.nav-plus{background:#0f766e;color:#fff!important;border-radius:14px;padding:6px 16px;font-size:24px;font-weight:bold;line-height:1}
-.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:30;padding:14px;overflow-y:auto}
+.nav-plus{position:relative}
+.nav-plus span{position:absolute;top:-20px;width:56px;height:56px;border-radius:50%;background:#0f766e;color:#fff;font-size:32px;line-height:52px;box-shadow:0 4px 12px rgba(15,118,110,.45);border:4px solid #eef2f7}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:50;padding:14px;overflow-y:auto}
 .modal.active{display:block}
 .modal-box{background:#fff;max-width:500px;margin:20px auto;border-radius:14px;padding:16px}
+.full{display:none;position:fixed;inset:0;background:#fff;z-index:40;overflow-y:auto}
+.full.active{display:block}
+.fbar{position:sticky;top:0;background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fbody{max-width:520px;margin:0 auto;padding:14px}
 .chat-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;height:260px;overflow-y:auto;margin:10px 0;display:flex;flex-direction:column;gap:8px}
 .msg{max-width:80%;padding:8px 11px;border-radius:10px;font-size:14px;word-break:break-word}
 .msg.me{align-self:flex-end;background:#dcfce7;color:#064e3b}
@@ -60,23 +70,32 @@ textarea{min-height:70px}
 .msg-meta{font-size:11px;text-align:right;margin-top:3px;color:#475569}
 .seen{color:#0284c7;font-weight:bold}
 .row{display:flex;gap:6px}
-.inbox-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;cursor:pointer}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;cursor:pointer}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs .btn{flex:1}
+.tabs .on{background:#0f766e;color:#fff}
+.kv{font-size:14px;margin:6px 0}.kv b{color:#475569}
 .err{color:#b91c1c;font-size:13px;margin-top:8px}
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <div class="logo">D<span>+</span> | ዲፕላስ</div>
-    <div class="header-sub">የንግድ እና የአቅርቦት መገናኛ</div>
-  </div>
-  <div id="userChip" style="font-size:12px;color:#a7f3d0"></div>
+  <div class="logo">D<span>+</span>/Dplas</div>
+  <div class="header-sub">የንግድ አቅርቦት መገናኛ</div>
 </header>
 
 <div class="container">
   <div id="page-home" class="page active">
-    <input id="searchInput" class="search-box" type="text" placeholder="በምርት ስም፣ በፋብሪካ ወይም በአድራሻ ፈልግ..." />
+    <div class="sbox">
+      <input id="searchInput" type="text" placeholder="Search" />
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    </div>
     <div id="feedList"></div>
+  </div>
+
+  <div id="page-saved" class="page">
+    <h3 style="margin-top:0">የተቀመጡ (Saved)</h3>
+    <div id="savedList"></div>
   </div>
 
   <div id="page-post" class="page">
@@ -107,6 +126,7 @@ textarea{min-height:70px}
   <div id="page-me" class="page">
     <div class="card" id="profileCard"></div>
     <div id="adminBox"></div>
+    <button class="btn btn-outline btn-full" id="shareAppBtn" style="margin:0 0 8px">📤 D+ን ለጓደኛ አጋራ</button>
     <button class="btn btn-outline btn-full" id="signOutBtn" style="margin:0 0 12px">ውጣ (Sign out)</button>
     <h4>የእኔ ፖስቶች</h4>
     <div id="myPostsList"></div>
@@ -114,57 +134,69 @@ textarea{min-height:70px}
 </div>
 
 <nav class="bottom-nav">
-  <button class="nav-btn active" data-target="home">🏠</button>
-  <button class="nav-btn nav-plus" data-target="post">+</button>
-  <button class="nav-btn" data-target="inbox">💬</button>
-  <button class="nav-btn" data-target="me">👤</button>
+  <button class="nav-btn active" data-target="home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button>
+  <button class="nav-btn" data-target="saved"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+  <button class="nav-btn nav-plus" data-target="post"><span>+</span></button>
+  <button class="nav-btn" data-target="inbox"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg></button>
+  <button class="nav-btn" data-target="me"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
 </nav>
 
-<div id="detailModal" class="modal"><div class="modal-box">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <span class="badge" id="mRole"></span>
-    <button class="btn btn-outline" id="closeDetailBtn">ዝጋ ✕</button>
+<!-- Full-screen post details -->
+<div id="detailFull" class="full">
+  <div class="fbar">
+    <button class="btn btn-outline" id="closeDetailBtn">← ተመለስ</button>
+    <button class="bm" id="dBm" style="position:static"></button>
   </div>
-  <h3 id="mOrg" style="margin:6px 0 2px"></h3>
-  <div class="last-seen"><span class="dot" id="mDot"></span><span id="mLastSeen"></span></div>
-  <p id="mShort" style="font-weight:bold;margin:6px 0"></p>
-  <p id="mFull" style="font-size:14px;color:#334155"></p>
-  <p style="font-size:14px"><strong>አድራሻ፦</strong> <span id="mAddress"></span></p>
-  <p style="font-size:14px"><strong>ስልክ፦</strong> <span id="mPhone"></span></p>
-  <button class="btn btn-primary btn-full" id="openChatFromDetailBtn">💬 ቻት ጀምር</button>
-</div></div>
+  <div class="fbody">
+    <span class="badge" id="mRole"></span>
+    <h2 id="mOrg" style="margin:6px 0 2px"></h2>
+    <div class="last-seen"><span class="dot" id="mDot"></span><span id="mLastSeen"></span></div>
+    <p id="mShort" style="font-weight:bold;margin:6px 0"></p>
+    <p id="mFull" style="font-size:15px;color:#334155;line-height:1.6;white-space:pre-wrap"></p>
+    <p style="font-size:14px"><strong>አድራሻ፦</strong> <span id="mAddress"></span></p>
+    <p style="font-size:14px"><strong>ስልክ፦</strong> <span id="mPhone"></span></p>
+    <button class="btn btn-primary btn-full" id="openChatFromDetailBtn">💬 ቻት ጀምር</button>
+  </div>
+</div>
 
+<!-- Chat -->
 <div id="chatModal" class="modal"><div class="modal-box">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <div>
-      <strong id="chatPartnerName"></strong>
-      <div class="last-seen" style="margin:0"><span class="dot" id="cDot"></span><span id="chatPartnerSeen"></span></div>
-    </div>
-    <button class="btn btn-outline" id="closeChatBtn">ተመለስ</button>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+    <div><strong id="chatPartnerName"></strong>
+      <div class="last-seen" style="margin:0"><span class="dot" id="cDot"></span><span id="chatPartnerSeen"></span></div></div>
+    <div class="row"><button class="btn btn-danger" id="reportBtn">🚩</button><button class="btn btn-outline" id="closeChatBtn">ተመለስ</button></div>
   </div>
   <div id="chatMessages" class="chat-box"></div>
-  <div class="row">
-    <input id="chatInput" type="text" maxlength="1000" placeholder="መልእክት ይጻፉ..." />
-    <button class="btn btn-primary" id="sendChatBtn">ላክ</button>
-  </div>
+  <div class="row"><input id="chatInput" type="text" maxlength="1000" placeholder="መልእክት ይጻፉ..." /><button class="btn btn-primary" id="sendChatBtn">ላክ</button></div>
+  <div class="last-seen" style="margin:8px 0 0">ℹ️ ውይይቱ የሚታየው ለሁለታችሁ ብቻ ነው። ሪፖርት (🚩) ካደረጋችሁ ብቻ አስተዳዳሪው ያነበዋል።</div>
+</div></div>
+
+<!-- Admin (full screen) -->
+<div id="adminFull" class="full">
+  <div class="fbar"><button class="btn btn-outline" id="admBack">← ተመለስ</button><strong>👑 አስተዳዳሪ</strong><span></span></div>
+  <div class="fbody" id="admBody"></div>
+</div>
+
+<div id="reportModal" class="modal"><div class="modal-box">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><strong id="rpTitle"></strong><button class="btn btn-outline" id="rpClose">ዝጋ ✕</button></div>
+  <div class="card-sub" id="rpReason" style="margin:6px 0 0"></div>
+  <div id="rpMsgs" class="chat-box" style="height:300px"></div>
+  <div class="row"><button class="btn btn-danger" id="rpBan" style="flex:1">ተከሳሹን አግድ</button><button class="btn btn-outline" id="rpDismiss" style="flex:1">ሪፖርቱን ዝጋ</button></div>
 </div></div>
 
 <div id="authModal" class="modal"><div class="modal-box">
-  <h3 style="margin-top:0">ወደ D+ / ዲፕላስ ይግቡ</h3>
-  <p style="font-size:13px;color:#475569">ለመፖሰት ወይም ቻት ለማድረግ በ Google አካውንትዎ ይግቡ።</p>
+  <h3 style="margin-top:0">ወደ D+/Dplas ይግቡ</h3>
+  <p style="font-size:13px;color:#475569">ለመፖሰት፣ ለማስቀመጥ ወይም ቻት ለማድረግ በ Google አካውንትዎ ይግቡ።</p>
   <div class="err" id="authErr"></div>
-  <button class="btn btn-primary btn-full" id="googleBtn">G በ Google ይግቡ</button>
+  <button class="btn btn-primary btn-full" id="googleBtn">G በ Google ቀጥል</button>
   <button class="btn btn-outline btn-full" id="cancelAuthBtn">ቆይ፣ ዝርዝር ብቻ ልይ</button>
 </div></div>
 
 <div id="profileModal" class="modal"><div class="modal-box">
   <h3 style="margin-top:0">መገለጫዎን ያጠናቅቁ</h3>
-  <label>ስም / የድርጅት ስም</label>
-  <input id="profName" type="text" maxlength="60" />
-  <label>ሚናዎን ይምረጡ</label>
-  <select id="profRole"></select>
-  <label>አድራሻ</label>
-  <input id="profAddress" type="text" maxlength="120" />
+  <label>ስም</label><input id="profName" type="text" maxlength="60" />
+  <label>ሚና</label><select id="profRole"></select>
+  <label>ሀገር</label><select id="profCountry"></select>
   <div class="err" id="profErr"></div>
   <button class="btn btn-primary btn-full" id="saveProfileBtn">አስቀምጥና ቀጥል</button>
 </div></div>
@@ -184,27 +216,26 @@ const app = initializeApp({
   appId: "1:325356949763:web:67a6193f378c624d851936",
   measurementId: "G-W2EZM0ZBSN"
 });
-const db = getDatabase(app);
-const auth = getAuth(app);
+const db = getDatabase(app), auth = getAuth(app);
 const ADMIN_UID = "VVoG38p2maZZwh1xm7pr3O7WVmz1";
-
 const $ = id => document.getElementById(id);
-const ROLES = ["አምራች / ፋብሪካ", "የጅምላ አከፋፋይ", "አስረካቢ", "ተረካቢ / ግለሰብ"];
-["postRole", "profRole"].forEach(id => $(id).innerHTML = ROLES.map(r => `<option value="${r}">${r}</option>`).join(""));
+const ROLES = ["አምራች", "አከፋፋይ", "ተረካቢ", "ግለሰብ"];
+const COUNTRIES = ["ኢትዮጵያ", "ኬንያ", "ጅቡቲ", "ሶማሊያ", "ኤርትራ", "ሱዳን", "ደቡብ ሱዳን", "ሌላ"];
+const opts = a => a.map(r => `<option value="${r}">${r}</option>`).join("");
+$("postRole").innerHTML = opts(ROLES); $("profRole").innerHTML = opts(ROLES); $("profCountry").innerHTML = opts(COUNTRIES);
 
-const pages = { home: $("page-home"), post: $("page-post"), inbox: $("page-inbox"), me: $("page-me") };
+const pages = { home: $("page-home"), saved: $("page-saved"), post: $("page-post"), inbox: $("page-inbox"), me: $("page-me") };
 const navBtns = document.querySelectorAll(".nav-btn");
-const chatModal = $("chatModal"), detailModal = $("detailModal");
-
-let me = null, authUser = null, posts = [], inboxData = {};
-let pendingAction = null, selectedPost = null, chat = null;
-let presenceUnsub = null, inboxUnsub = null, detailUnsub = null, bannedUnsub = null;
+let me = null, authUser = null, posts = [], inboxData = {}, saved = {};
+let pendingAction = null, selectedPost = null, chat = null, adm = null;
+let presenceUnsub = null, inboxUnsub = null, detailUnsub = null, bannedUnsub = null, savedUnsub = null;
 
 const escapeHtml = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hhmm = ts => { const d = new Date(ts || Date.now()); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
 const roomId = (a, b) => [a, b].sort().join("_");
 const isAdmin = () => me && me.uid === ADMIN_UID;
 const isValidPhone = p => /^(\+251|251|0)?[79]\d{8}$/.test(p.replace(/[\s-]/g, ""));
+const bmIcon = on => `<svg width="24" height="24" viewBox="0 0 24 24" fill="${on ? "#0f766e" : "none"}" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
 
 function seenText(p) {
   if (!p) return { on: false, text: "—" };
@@ -213,15 +244,14 @@ function seenText(p) {
   return { on: false, text: `ለመጨረሻ ጊዜ፦ ${new Date(p.lastSeen).toLocaleDateString()} ${hhmm(p.lastSeen)}` };
 }
 
-/* AUTH */
+/* ---------- AUTH ---------- */
 function openAuth() { $("authErr").textContent = ""; $("authModal").classList.add("active"); }
-
 $("googleBtn").addEventListener("click", async () => {
   const provider = new GoogleAuthProvider();
   try { await signInWithPopup(auth, provider); }
   catch (e) {
     if (e.code === "auth/popup-blocked") return signInWithRedirect(auth, provider);
-    if (e.code !== "auth/popup-closed-by-user") $("authErr").textContent = "መግባት አልተሳካም (" + (e.code || "error") + ")።";
+    if (e.code !== "auth/popup-closed-by-user") $("authErr").textContent = "መግባት አልተሳካም። በChrome ይክፈቱና እንደገና ይሞክሩ።";
   }
 });
 $("cancelAuthBtn").addEventListener("click", () => { $("authModal").classList.remove("active"); pendingAction = null; });
@@ -229,38 +259,51 @@ $("cancelAuthBtn").addEventListener("click", () => { $("authModal").classList.re
 onAuthStateChanged(auth, async user => {
   authUser = user;
   if (!user) {
-    me = null; $("userChip").textContent = ""; $("adminBox").innerHTML = "";
-    [inboxUnsub, presenceUnsub, bannedUnsub].forEach(u => u && u());
-    inboxUnsub = presenceUnsub = bannedUnsub = null; inboxData = {};
+    me = null; $("adminBox").innerHTML = ""; saved = {}; inboxData = {};
+    [inboxUnsub, presenceUnsub, bannedUnsub, savedUnsub].forEach(u => u && u());
+    inboxUnsub = presenceUnsub = bannedUnsub = savedUnsub = null;
+    renderFeed();
     return;
   }
   $("authModal").classList.remove("active");
-  const snap = await get(ref(db, `users/${user.uid}`));
-  if (snap.exists()) { me = { uid: user.uid, ...snap.val() }; afterLogin(); }
-  else { $("profName").value = user.displayName || ""; $("profileModal").classList.add("active"); }
+  try {
+    const snap = await get(ref(db, `users/${user.uid}`));
+    if (snap.exists()) { me = { uid: user.uid, ...snap.val() }; afterLogin(); }
+    else { $("profName").value = user.displayName || ""; $("profileModal").classList.add("active"); }
+  } catch { alert("መግባት አልተሳካም። እንደገና ይሞክሩ።"); }
 });
 
+function privateData(u) {
+  return { email: (u.email || "").slice(0, 120), googleName: (u.displayName || "").slice(0, 120), photoURL: (u.photoURL || "").slice(0, 500), createdAt: serverTimestamp() };
+}
+
 $("saveProfileBtn").addEventListener("click", async () => {
-  const name = $("profName").value.trim(), role = $("profRole").value, address = $("profAddress").value.trim();
+  const name = $("profName").value.trim(), role = $("profRole").value, country = $("profCountry").value;
   if (!name) { $("profErr").textContent = "እባክዎ ስም ያስገቡ።"; return; }
   try {
-    await set(ref(db, `users/${authUser.uid}`), { name, role, address });
-    me = { uid: authUser.uid, name, role, address };
+    await update(ref(db), {
+      [`users/${authUser.uid}`]: { name, role, country },
+      [`userPrivate/${authUser.uid}`]: privateData(authUser)
+    });
+    me = { uid: authUser.uid, name, role, country };
     $("profileModal").classList.remove("active");
     afterLogin();
   } catch { $("profErr").textContent = "መገለጫውን ማስቀመጥ አልተቻለም።"; }
 });
 
 function afterLogin() {
-  $("userChip").textContent = me.name;
+  get(ref(db, `userPrivate/${me.uid}`)).then(s => { if (!s.exists()) set(ref(db, `userPrivate/${me.uid}`), privateData(authUser)); }).catch(() => {});
   startPresence();
   inboxUnsub && inboxUnsub();
-  inboxUnsub = onValue(ref(db, `userChats/${me.uid}`), s => {
-    inboxData = s.val() || {};
-    if (pages.inbox.classList.contains("active")) renderInbox();
-  });
+  inboxUnsub = onValue(ref(db, `userChats/${me.uid}`), s => { inboxData = s.val() || {}; if (pages.inbox.classList.contains("active")) renderInbox(); });
   bannedUnsub && bannedUnsub();
   bannedUnsub = onValue(ref(db, `banned/${me.uid}`), s => { me.banned = s.exists(); });
+  savedUnsub && savedUnsub();
+  savedUnsub = onValue(ref(db, `userSaves/${me.uid}`), s => {
+    saved = s.val() || {};
+    renderFeed(); renderSaved();
+    if (selectedPost && $("detailFull").classList.contains("active")) $("dBm").innerHTML = bmIcon(!!saved[selectedPost.id]);
+  });
   if (pendingAction) { const fn = pendingAction; pendingAction = null; fn(); }
 }
 
@@ -270,7 +313,14 @@ $("signOutBtn").addEventListener("click", async () => {
   switchPage("home");
 });
 
-/* PRESENCE */
+$("shareAppBtn").addEventListener("click", () => {
+  const url = location.origin + "/", text = "D+/Dplas — የንግድ አቅርቦት መገናኛ";
+  if (navigator.share) navigator.share({ title: "D+/Dplas", text, url }).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(() => alert("ሊንኩ ተቀድቷል።"));
+  else prompt("ሊንኩን ይቅዱ፦", url);
+});
+
+/* ---------- PRESENCE ---------- */
 function startPresence() {
   presenceUnsub && presenceUnsub();
   const pr = ref(db, `presence/${me.uid}`);
@@ -281,101 +331,103 @@ function startPresence() {
   });
 }
 
-/* NAVIGATION */
+/* ---------- NAVIGATION ---------- */
 function switchPage(target) {
   if (target !== "home" && !me) { pendingAction = () => switchPage(target); openAuth(); return; }
   navBtns.forEach(b => b.classList.toggle("active", b.dataset.target === target));
   Object.keys(pages).forEach(k => pages[k].classList.toggle("active", k === target));
   if (target === "home") renderFeed();
+  if (target === "saved") renderSaved();
   if (target === "post") {
     $("postOrg").value = me.name; $("postRole").value = me.role;
-    $("postAddress").value = me.address || ""; $("postErr").textContent = "";
+    $("postAddress").value = ""; $("postErr").textContent = "";
   }
   if (target === "inbox") renderInbox();
   if (target === "me") renderProfile();
+  window.scrollTo(0, 0);
 }
 navBtns.forEach(b => b.addEventListener("click", () => switchPage(b.dataset.target)));
 
-/* POSTS */
+/* ---------- POSTS ---------- */
 onValue(ref(db, "posts"), s => {
   posts = Object.entries(s.val() || {}).map(([id, p]) => ({ id, ...p })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  renderFeed();
+  renderFeed(); renderSaved();
   if (pages.me.classList.contains("active") && me) renderProfile();
 });
+
+const EMPTY_ICON = `<svg width="120" height="100" viewBox="0 0 120 100" fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round"><path d="M14 28h28l8 9h40a4 4 0 0 1 4 4v38a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4z" fill="#d1fae5"/><circle cx="78" cy="66" r="14" fill="#fff"/><path d="M88 76l14 14" stroke-linecap="round"/></svg>`;
+
+function renderCards(list, el, emptyHtml) {
+  el.innerHTML = "";
+  if (!list.length) { el.innerHTML = emptyHtml; return; }
+  list.forEach(p => {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = `<button class="bm">${bmIcon(!!saved[p.id])}</button><h4 class="card-title">${escapeHtml(p.org)}</h4><p class="card-sub">${escapeHtml(p.shortDesc)}</p><button class="btn btn-primary go">ለበለጠ መረጃ</button>`;
+    c.querySelector(".go").addEventListener("click", () => openDetails(p));
+    c.querySelector(".bm").addEventListener("click", () => toggleSave(p.id));
+    el.appendChild(c);
+  });
+}
 
 function renderFeed() {
   const q = $("searchInput").value.trim().toLowerCase();
   const list = posts.filter(p => !q || `${p.org} ${p.shortDesc} ${p.address} ${p.role}`.toLowerCase().includes(q));
-  const el = $("feedList");
-  el.innerHTML = "";
-  if (!list.length) { el.innerHTML = `<div class="card"><p class="card-sub" style="margin:0">ምንም የሚዛመድ ፖስት አልተገኘም። የመጀመሪያውን ፖስት ለመጨመር + ይንኩ።</p></div>`; return; }
-  list.forEach(p => {
-    const c = document.createElement("div");
-    c.className = "card";
-    c.innerHTML = `<h4 class="card-title">${escapeHtml(p.org)}</h4><p class="card-sub">${escapeHtml(p.shortDesc)}</p><button class="btn btn-primary">ለበለጠ መረጃ</button>`;
-    c.querySelector("button").addEventListener("click", () => openDetails(p));
-    el.appendChild(c);
-  });
+  renderCards(list, $("feedList"), `<div class="card empty">${EMPTY_ICON}<p>ምንም የሚዛመድ ፖስት አልተገኘም።<br>የመጀመሪያውን ፖስት ለመጨመር + ይንኩ።</p></div>`);
+}
+function renderSaved() {
+  renderCards(posts.filter(p => saved[p.id]), $("savedList"), `<div class="card empty">${EMPTY_ICON}<p>ምንም የተቀመጠ ምርት የለም።<br>በፖስት ላይ 🔖 ይንኩ።</p></div>`);
 }
 $("searchInput").addEventListener("input", renderFeed);
+
+function toggleSave(id) {
+  if (!me) { pendingAction = () => toggleSave(id); openAuth(); return; }
+  const r = ref(db, `userSaves/${me.uid}/${id}`);
+  (saved[id] ? remove(r) : set(r, true)).catch(() => alert("አልተሳካም።"));
+}
 
 $("submitPostBtn").addEventListener("click", async () => {
   const org = $("postOrg").value.trim(), role = $("postRole").value, shortDesc = $("postShort").value.trim();
   const address = $("postAddress").value.trim(), phone = $("postPhone").value.trim(), fullDesc = $("postFull").value.trim();
-  const err = $("postErr");
-  err.textContent = "";
+  const err = $("postErr"); err.textContent = "";
   if (me.banned) { err.textContent = "አካውንትዎ ታግዷል።"; return; }
   if (!org || !shortDesc || !address) { err.textContent = "እባክዎ ስም፣ አጭር መግለጫ እና አድራሻ ያስገቡ።"; return; }
   if (phone && !isValidPhone(phone)) { err.textContent = "ስልክ ቁጥሩ ትክክል አይደለም (ለምሳሌ 0911223344)።"; return; }
   try {
-    await set(push(ref(db, "posts")), {
-      ownerUid: me.uid, org, role, shortDesc, address,
-      phone: phone || "በቻት ያነጋግሩ", fullDesc: fullDesc || shortDesc, createdAt: serverTimestamp()
-    });
+    await set(push(ref(db, "posts")), { ownerUid: me.uid, org, role, shortDesc, address, phone: phone || "በቻት ያነጋግሩ", fullDesc: fullDesc || shortDesc, createdAt: serverTimestamp() });
     $("postShort").value = ""; $("postFull").value = ""; $("postPhone").value = "";
     switchPage("home");
   } catch { err.textContent = "ፖስቱን ማስቀመጥ አልተቻለም።"; }
 });
 
-/* DETAILS */
+/* ---------- DETAILS (full screen) ---------- */
 function openDetails(p) {
   selectedPost = p;
   $("mRole").textContent = p.role || "አባል"; $("mOrg").textContent = p.org || "";
   $("mShort").textContent = p.shortDesc || ""; $("mFull").textContent = p.fullDesc || "";
   $("mAddress").textContent = p.address || ""; $("mPhone").textContent = p.phone || "";
-  $("mLastSeen").textContent = "…";
+  $("mLastSeen").textContent = "…"; $("dBm").innerHTML = bmIcon(!!saved[p.id]);
   detailUnsub && detailUnsub();
-  detailUnsub = onValue(ref(db, `presence/${p.ownerUid}`), s => {
-    const st = seenText(s.val());
-    $("mLastSeen").textContent = st.text; $("mDot").classList.toggle("on", st.on);
-  });
-  detailModal.classList.add("active");
+  detailUnsub = onValue(ref(db, `presence/${p.ownerUid}`), s => { const st = seenText(s.val()); $("mLastSeen").textContent = st.text; $("mDot").classList.toggle("on", st.on); });
+  $("detailFull").classList.add("active"); $("detailFull").scrollTop = 0;
 }
-function closeDetails() { detailModal.classList.remove("active"); detailUnsub && detailUnsub(); detailUnsub = null; }
+function closeDetails() { $("detailFull").classList.remove("active"); detailUnsub && detailUnsub(); detailUnsub = null; }
 $("closeDetailBtn").addEventListener("click", closeDetails);
-
+$("dBm").addEventListener("click", () => selectedPost && toggleSave(selectedPost.id));
 $("openChatFromDetailBtn").addEventListener("click", () => {
-  const p = selectedPost;
-  closeDetails();
-  const go = () => {
-    if (p.ownerUid === me.uid) { alert("ይህ የራስዎ ፖስት ነው።"); return; }
-    openChat(p.ownerUid, p.org);
-  };
+  const p = selectedPost; closeDetails();
+  const go = () => { if (p.ownerUid === me.uid) { alert("ይህ የራስዎ ፖስት ነው።"); return; } openChat(p.ownerUid, p.org); };
   if (!me) { pendingAction = go; openAuth(); return; }
   go();
 });
 
-/* CHAT */
+/* ---------- CHAT ---------- */
 function openChat(partnerUid, partnerName) {
   closeChat();
   const room = roomId(me.uid, partnerUid);
   chat = { uid: partnerUid, name: partnerName, room, msgs: [] };
-  $("chatPartnerName").textContent = partnerName;
-  chatModal.classList.add("active");
-  chat.unsubSeen = onValue(ref(db, `presence/${partnerUid}`), s => {
-    const st = seenText(s.val());
-    $("chatPartnerSeen").textContent = st.text; $("cDot").classList.toggle("on", st.on);
-  });
+  $("chatPartnerName").textContent = partnerName; $("chatModal").classList.add("active");
+  chat.unsubSeen = onValue(ref(db, `presence/${partnerUid}`), s => { const st = seenText(s.val()); $("chatPartnerSeen").textContent = st.text; $("cDot").classList.toggle("on", st.on); });
   chat.unsubMsgs = onValue(ref(db, `chats/${room}/messages`), s => {
     chat.msgs = Object.entries(s.val() || {}).map(([id, m]) => ({ id, ...m })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
     renderChat();
@@ -384,123 +436,185 @@ function openChat(partnerUid, partnerName) {
     if (Object.keys(upd).length) update(ref(db), upd).catch(() => {});
   });
 }
-
 function renderChat() {
-  const box = $("chatMessages");
-  box.innerHTML = "";
+  const box = $("chatMessages"); box.innerHTML = "";
   chat.msgs.forEach(m => {
-    const mine = m.sender === me.uid;
-    const d = document.createElement("div");
+    const mine = m.sender === me.uid, d = document.createElement("div");
     d.className = `msg ${mine ? "me" : "them"}`;
     d.innerHTML = `<div>${escapeHtml(m.text)}</div><div class="msg-meta">${hhmm(m.createdAt)} ${mine ? `<span class="${m.seen ? "seen" : ""}">${m.seen ? "✓✓" : "✓"}</span>` : ""}</div>`;
     box.appendChild(d);
   });
   box.scrollTop = box.scrollHeight;
 }
-
-function closeChat() {
-  if (!chat) return;
-  chat.unsubMsgs && chat.unsubMsgs(); chat.unsubSeen && chat.unsubSeen();
-  chat = null; chatModal.classList.remove("active");
-}
+function closeChat() { if (!chat) return; chat.unsubMsgs && chat.unsubMsgs(); chat.unsubSeen && chat.unsubSeen(); chat = null; $("chatModal").classList.remove("active"); }
 $("closeChatBtn").addEventListener("click", closeChat);
 
 async function sendMessage() {
   const input = $("chatInput"), text = input.value.trim();
   if (!text || !chat || !me) return;
   if (me.banned) { alert("አካውንትዎ ታግዷል።"); return; }
-  const { room, uid: partnerUid, name: partnerName } = chat;
+  const { room, uid: pu, name: pn } = chat;
   const key = push(ref(db, `chats/${room}/messages`)).key, preview = text.slice(0, 100);
   input.value = "";
   try {
     await update(ref(db), {
       [`chats/${room}/messages/${key}`]: { sender: me.uid, text, createdAt: serverTimestamp(), seen: false },
-      [`userChats/${me.uid}/${partnerUid}`]: { partnerName, lastText: preview, lastAt: serverTimestamp(), room },
-      [`userChats/${partnerUid}/${me.uid}`]: { partnerName: me.name, lastText: preview, lastAt: serverTimestamp(), room }
+      [`userChats/${me.uid}/${pu}`]: { partnerName: pn, lastText: preview, lastAt: serverTimestamp(), room },
+      [`userChats/${pu}/${me.uid}`]: { partnerName: me.name, lastText: preview, lastAt: serverTimestamp(), room }
     });
-  } catch { input.value = text; alert("መልእክቱ አልተላከም። እንደገና ይሞክሩ።"); }
+  } catch { input.value = text; alert("መልእክቱ አልተላከም።"); }
 }
 $("sendChatBtn").addEventListener("click", sendMessage);
 $("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendMessage(); });
 
-/* INBOX */
+$("reportBtn").addEventListener("click", async () => {
+  if (!chat || !me) return;
+  if (!confirm("ሪፖርት ካደረጉ አስተዳዳሪው ይህንን ውይይት ያነበዋል። ይቀጥሉ?")) return;
+  const reason = (prompt("ምን ተፈጠረ? (ለምሳሌ፦ ሰደበኝ፣ አስፈራራኝ)") || "").trim();
+  if (!reason) return;
+  try {
+    await set(ref(db, `reports/${chat.room}`), { reporter: me.uid, reporterName: me.name.slice(0, 80), reportedUid: chat.uid, reportedName: String(chat.name).slice(0, 80), reason: reason.slice(0, 300), createdAt: serverTimestamp() });
+    alert("ሪፖርትዎ ደርሷል። እናመሰግናለን።");
+  } catch { alert("ሪፖርቱ አልተላከም (ቀድሞ ሪፖርት ተደርጎ ሊሆን ይችላል)።"); }
+});
+
+/* ---------- INBOX ---------- */
 function renderInbox() {
   const el = $("inboxList");
   const items = Object.entries(inboxData).map(([uid, v]) => ({ uid, ...v })).sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0));
   if (!items.length) { el.innerHTML = `<div class="card"><p class="card-sub" style="margin:0">እስካሁን ምንም ውይይት የለም።</p></div>`; return; }
   el.innerHTML = "";
   items.forEach(it => {
-    const d = document.createElement("div");
-    d.className = "inbox-item";
+    const d = document.createElement("div"); d.className = "item";
     d.innerHTML = `<div><strong>${escapeHtml(it.partnerName)}</strong><div style="font-size:13px;color:#475569;margin-top:3px">${escapeHtml(it.lastText)}</div></div><div style="font-size:12px;color:#0f766e">${hhmm(it.lastAt)}</div>`;
     d.addEventListener("click", () => openChat(it.uid, it.partnerName));
     el.appendChild(d);
   });
 }
 
-/* MY ACCOUNT */
+/* ---------- MY ACCOUNT ---------- */
 function renderProfile() {
   if (!me) return;
-  $("profileCard").innerHTML = `<span class="badge">${escapeHtml(me.role)}</span><h3 style="margin:6px 0">${escapeHtml(me.name)}</h3><p style="font-size:14px;margin:4px 0"><strong>አድራሻ፦</strong> ${escapeHtml(me.address || "አልተጠቀሰም")}</p>`;
+  $("profileCard").innerHTML = `<span class="badge">${escapeHtml(me.role)}</span><h3 style="margin:6px 0">${escapeHtml(me.name)}</h3><p style="font-size:14px;margin:4px 0"><strong>ሀገር፦</strong> ${escapeHtml(me.country || "—")}</p>`;
   if (isAdmin() && !$("adminBox").innerHTML) {
-    $("adminBox").innerHTML = `<button class="btn btn-primary btn-full" id="adminOpen" style="margin:0 0 10px">👑 የአስተዳዳሪ ፓነል</button>`;
+    $("adminBox").innerHTML = `<button class="btn btn-primary btn-full" id="adminOpen" style="margin:0 0 8px">👑 የአስተዳዳሪ ፓነል</button>`;
     $("adminOpen").addEventListener("click", openAdmin);
   }
   const el = $("myPostsList"), mine = posts.filter(p => p.ownerUid === me.uid);
   if (!mine.length) { el.innerHTML = `<div class="card"><p class="card-sub" style="margin:0">እስካሁን የለጠፉት ምርት የለም።</p></div>`; return; }
   el.innerHTML = "";
   mine.forEach(p => {
-    const d = document.createElement("div");
-    d.className = "card";
+    const d = document.createElement("div"); d.className = "card";
     d.innerHTML = `<strong>${escapeHtml(p.org)}</strong><div class="card-sub" style="margin:4px 0 10px">${escapeHtml(p.shortDesc)}</div><button class="btn btn-danger">🗑 ሰርዝ</button>`;
-    d.querySelector("button").addEventListener("click", async () => {
-      if (confirm("ይህ ፖስት ይሰረዝ?")) await remove(ref(db, `posts/${p.id}`)).catch(() => alert("መሰረዝ አልተቻለም።"));
-    });
+    d.querySelector("button").addEventListener("click", async () => { if (confirm("ይህ ፖስት ይሰረዝ?")) await remove(ref(db, `posts/${p.id}`)).catch(() => alert("መሰረዝ አልተቻለም።")); });
     el.appendChild(d);
   });
 }
 
-/* ADMIN PANEL */
+/* ---------- ADMIN ---------- */
+async function banUser(uid, name) {
+  if (!confirm(`${name} ይታገድ? ፖስቶቹም ይሰረዛሉ።`)) return false;
+  const upd = { [`banned/${uid}`]: true };
+  posts.filter(p => p.ownerUid === uid).forEach(p => upd[`posts/${p.id}`] = null);
+  await update(ref(db), upd);
+  return true;
+}
+
 async function openAdmin() {
   if (!isAdmin()) return;
-  const box = $("adminBox");
+  $("adminFull").classList.add("active");
+  $("admBody").textContent = "ይጫናል...";
   try {
-    const [us, bs] = await Promise.all([get(ref(db, "users")), get(ref(db, "banned"))]);
-    const users = Object.entries(us.val() || {}).filter(([u]) => u !== ADMIN_UID), banned = bs.val() || {};
-    box.innerHTML = `<div class="card"><h3 style="margin:0 0 6px">👑 አስተዳዳሪ</h3><div class="card-sub">ተጠቃሚዎች፦ ${users.length} · ፖስቶች፦ ${posts.length} · የታገዱ፦ ${Object.keys(banned).length}</div><h4 style="margin:10px 0 6px">ተጠቃሚዎች</h4><div id="admUsers"></div><h4 style="margin:10px 0 6px">ሁሉም ፖስቶች</h4><div id="admPosts"></div></div>`;
-    const au = $("admUsers"), ap = $("admPosts");
-    if (!users.length) au.innerHTML = `<div class="card-sub">ገና ሌላ ተጠቃሚ የለም።</div>`;
-    users.forEach(([uid, u]) => {
-      const b = !!banned[uid], d = document.createElement("div");
-      d.className = "inbox-item"; d.style.cursor = "default";
-      d.innerHTML = `<div><strong>${escapeHtml(u.name)}</strong>${b ? " 🚫" : ""}<div style="font-size:12px;color:#475569">${escapeHtml(u.role)} · ${escapeHtml(u.address || "")}</div></div><button class="btn ${b ? "btn-outline" : "btn-danger"}">${b ? "አንሳ" : "አግድ"}</button>`;
-      d.querySelector("button").addEventListener("click", async () => {
-        try {
-          if (b) await remove(ref(db, `banned/${uid}`));
-          else {
-            if (!confirm(`${u.name} ይታገድ? ፖስቶቹም ይሰረዛሉ።`)) return;
-            const upd = { [`banned/${uid}`]: true };
-            posts.filter(p => p.ownerUid === uid).forEach(p => upd[`posts/${p.id}`] = null);
-            await update(ref(db), upd);
-          }
-          openAdmin();
-        } catch { alert("አልተሳካም።"); }
-      });
-      au.appendChild(d);
-    });
-    if (!posts.length) ap.innerHTML = `<div class="card-sub">ምንም ፖስት የለም።</div>`;
-    posts.forEach(p => {
-      const d = document.createElement("div");
-      d.className = "inbox-item"; d.style.cursor = "default";
-      d.innerHTML = `<div><strong>${escapeHtml(p.org)}</strong><div style="font-size:12px;color:#475569">${escapeHtml(p.shortDesc)}</div></div><button class="btn btn-danger">🗑</button>`;
-      d.querySelector("button").addEventListener("click", async () => {
-        if (!confirm("ይህ ፖስት ይሰረዝ?")) return;
-        try { await remove(ref(db, `posts/${p.id}`)); openAdmin(); } catch { alert("አልተሳካም።"); }
-      });
-      ap.appendChild(d);
-    });
-  } catch { alert("የአስተዳዳሪ ዳታ መጫን አልተቻለም። Rules መታተማቸውን ያረጋግጡ።"); }
+    const [us, ps, bs, rs] = await Promise.all([get(ref(db, "users")), get(ref(db, "userPrivate")), get(ref(db, "banned")), get(ref(db, "reports"))]);
+    adm = { users: us.val() || {}, priv: ps.val() || {}, banned: bs.val() || {}, reports: rs.val() || {}, tab: "acc" };
+    renderAdmin();
+  } catch { $("admBody").textContent = "ዳታ መጫን አልተቻለም። Rules መታተማቸውን ያረጋግጡ።"; }
 }
+$("admBack").addEventListener("click", () => {
+  if (adm && adm.view) { adm.view = null; renderAdmin(); } else $("adminFull").classList.remove("active");
+});
+
+function renderAdmin() {
+  const b = $("admBody");
+  if (adm.view) return renderAccount(adm.view);
+  const users = Object.entries(adm.users).filter(([u]) => u !== ADMIN_UID).sort((a, c) => ((adm.priv[c[0]] || {}).createdAt || 0) - ((adm.priv[a[0]] || {}).createdAt || 0));
+  const reps = Object.entries(adm.reports).sort((a, c) => (c[1].createdAt || 0) - (a[1].createdAt || 0));
+  b.innerHTML = `<div class="tabs"><button class="btn ${adm.tab === "acc" ? "on" : "btn-outline"}" id="tAcc">አካውንቶች (${users.length})</button><button class="btn ${adm.tab === "rep" ? "on" : "btn-outline"}" id="tRep">🚩 ሪፖርቶች (${reps.length})</button></div><div id="admList"></div>`;
+  $("tAcc").onclick = () => { adm.tab = "acc"; renderAdmin(); };
+  $("tRep").onclick = () => { adm.tab = "rep"; renderAdmin(); };
+  const l = $("admList");
+  if (adm.tab === "acc") {
+    if (!users.length) l.innerHTML = `<div class="card-sub">ገና ሌላ አካውንት የለም።</div>`;
+    users.forEach(([uid, u]) => {
+      const d = document.createElement("div"); d.className = "item";
+      d.innerHTML = `<div><strong>${escapeHtml(u.name)}</strong>${adm.banned[uid] ? " 🚫" : ""}<div style="font-size:12px;color:#475569">${escapeHtml(u.role)} · ${escapeHtml(u.country || "")}</div></div><span>›</span>`;
+      d.onclick = () => { adm.view = uid; renderAdmin(); };
+      l.appendChild(d);
+    });
+  } else {
+    if (!reps.length) l.innerHTML = `<div class="card-sub">ምንም ሪፖርት የለም።</div>`;
+    reps.forEach(([room, rep]) => {
+      const d = document.createElement("div"); d.className = "item";
+      d.innerHTML = `<div><strong>${escapeHtml(rep.reporterName)} → ${escapeHtml(rep.reportedName)}</strong><div style="font-size:12px;color:#475569">${escapeHtml(rep.reason)}</div></div><button class="btn btn-primary">እይ</button>`;
+      d.querySelector("button").onclick = () => openReport(room, rep);
+      l.appendChild(d);
+    });
+  }
+}
+
+function renderAccount(uid) {
+  const u = adm.users[uid] || {}, p = adm.priv[uid] || {}, banned = !!adm.banned[uid];
+  const mine = posts.filter(x => x.ownerUid === uid);
+  $("admBody").innerHTML = `<h3 style="margin:0 0 8px">${escapeHtml(u.name)} ${banned ? "🚫" : ""}</h3>
+    <div class="kv"><b>ሚና፦</b> ${escapeHtml(u.role)}</div>
+    <div class="kv"><b>ሀገር፦</b> ${escapeHtml(u.country || "—")}</div>
+    <div class="kv"><b>Google ኢሜይል፦</b> ${escapeHtml(p.email || "—")}</div>
+    <div class="kv"><b>Google ስም፦</b> ${escapeHtml(p.googleName || "—")}</div>
+    <div class="kv"><b>የተመዘገበበት፦</b> ${p.createdAt ? new Date(p.createdAt).toLocaleString() : "—"}</div>
+    <div class="kv"><b>UID፦</b> <span style="font-size:11px;word-break:break-all">${escapeHtml(uid)}</span></div>
+    <button class="btn ${banned ? "btn-outline" : "btn-danger"} btn-full" id="acBan">${banned ? "እገዳውን አንሳ" : "አካውንቱን አግድ"}</button>
+    <h4 style="margin:16px 0 8px">ፖስቶች (${mine.length})</h4><div id="acPosts"></div>`;
+  $("acBan").onclick = async () => {
+    try {
+      if (banned) { await remove(ref(db, `banned/${uid}`)); delete adm.banned[uid]; }
+      else if (await banUser(uid, u.name)) adm.banned[uid] = true; else return;
+      renderAdmin();
+    } catch { alert("አልተሳካም።"); }
+  };
+  const el = $("acPosts");
+  if (!mine.length) el.innerHTML = `<div class="card-sub">ምንም ፖስት የለም።</div>`;
+  mine.forEach(x => {
+    const d = document.createElement("div"); d.className = "item"; d.style.cursor = "default";
+    d.innerHTML = `<div><strong>${escapeHtml(x.org)}</strong><div style="font-size:12px;color:#475569">${escapeHtml(x.shortDesc)}</div></div><button class="btn btn-danger">🗑</button>`;
+    d.querySelector("button").onclick = async () => { if (confirm("ይህ ፖስት ይሰረዝ?")) { try { await remove(ref(db, `posts/${x.id}`)); setTimeout(renderAdmin, 400); } catch { alert("አልተሳካም።"); } } };
+    el.appendChild(d);
+  });
+}
+
+async function openReport(room, rep) {
+  $("rpTitle").textContent = `${rep.reporterName} 🚩 ${rep.reportedName}`;
+  $("rpReason").textContent = `ምክንያት፦ ${rep.reason} · ${new Date(rep.createdAt).toLocaleString()}`;
+  const box = $("rpMsgs"); box.textContent = "ይጫናል...";
+  $("rpBan").onclick = async () => { try { if (await banUser(rep.reportedUid, rep.reportedName)) alert("ታግዷል።"); } catch { alert("አልተሳካም።"); } };
+  $("rpDismiss").onclick = async () => {
+    if (!confirm("ሪፖርቱ ይዘጋ? የውይይቱ መዳረሻዎም ይቋረጣል።")) return;
+    try { await remove(ref(db, `reports/${room}`)); delete adm.reports[room]; $("reportModal").classList.remove("active"); renderAdmin(); } catch { alert("አልተሳካም።"); }
+  };
+  $("reportModal").classList.add("active");
+  try {
+    const s = await get(ref(db, `chats/${room}/messages`));
+    const list = Object.values(s.val() || {}).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    box.innerHTML = "";
+    if (!list.length) { box.textContent = "ምንም መልእክት የለም።"; return; }
+    list.forEach(m => {
+      const mine = m.sender === rep.reporter, d = document.createElement("div");
+      d.className = `msg ${mine ? "me" : "them"}`;
+      d.innerHTML = `<div style="font-size:11px;font-weight:bold">${escapeHtml(mine ? rep.reporterName : rep.reportedName)}</div><div>${escapeHtml(m.text)}</div><div class="msg-meta">${new Date(m.createdAt).toLocaleString()}</div>`;
+      box.appendChild(d);
+    });
+  } catch { box.textContent = "መልእክቶችን መጫን አልተቻለም።"; }
+}
+$("rpClose").addEventListener("click", () => $("reportModal").classList.remove("active"));
 
 renderFeed();
 </script>
