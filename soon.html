@@ -30,10 +30,8 @@ label{display:block;font-size:13px;font-weight:bold;margin:12px 0 4px}
 input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff}
 .btn{width:100%;padding:13px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:15px;font-weight:bold;margin-top:14px;cursor:pointer}
 .btn.alt{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
-.btn.g{background:#fff;color:#0f172a;border:1px solid #cbd5e1;margin-top:10px}
 .btn:disabled{opacity:.6}
 .hint{font-size:12px;color:#64748b;margin-top:6px;text-align:center}
-.or{text-align:center;color:#64748b;font-size:13px;margin:14px 0 0}
 .err{color:#b91c1c;font-size:13px;margin-top:8px}
 .warn{color:#fca5a5;font-size:13px;margin-top:14px}
 .item{padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:14px}
@@ -58,16 +56,10 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-ra
   <div class="card">
     <div id="start">
       <h3 style="margin:0">አሁን ይመዝገቡ</h3>
-      <button class="btn g" id="googleBtn">G በ Google ቀጥል</button>
+      <p style="font-size:13px;color:#475569;margin:6px 0 0">በGoogle አካውንትዎ ይግቡ፤ ከዚያ ስም፣ ሚና እና ሀገር ይሞላሉ።</p>
+      <button class="btn" id="googleBtn">G በ Google ቀጥል</button>
       <div class="hint">ከቴሌግራም ከከፈቱት በChrome ይክፈቱ</div>
       <div class="err" id="gErr"></div>
-      <div class="or">— ወይም —</div>
-      <label>ስም</label>
-      <input id="name" type="text" maxlength="60" />
-      <label>የአባልነት ዓይነት</label>
-      <select id="type"></select>
-      <div class="err" id="err"></div>
-      <button class="btn" id="regBtn">✅ ተመዝገብ</button>
     </div>
 
     <div id="profile" style="display:none">
@@ -135,7 +127,7 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-ra
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, set, push, get, update, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getDatabase, ref, set, get, update, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 window.__dpReady = true;
@@ -155,27 +147,14 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ROLES = ["አምራች", "አከፋፋይ", "ተረካቢ", "ግለሰብ"];
 const COUNTRIES = ["ኢትዮጵያ", "ኬንያ", "ጅቡቲ", "ሶማሊያ", "ኤርትራ", "ሱዳን", "ደቡብ ሱዳን", "ሌላ"];
-ROLES.forEach(t => { $("type").add(new Option(t, t)); $("pRole").add(new Option(t, t)); });
+ROLES.forEach(t => $("pRole").add(new Option(t, t)));
 COUNTRIES.forEach(c => $("pCountry").add(new Option(c, c)));
-
-/* Plain form (no Google) */
-$("regBtn").addEventListener("click", async () => {
-  const name = $("name").value.trim(), type = $("type").value, err = $("err");
-  err.textContent = "";
-  if (!name) { err.textContent = "እባክዎ ስም ያስገቡ።"; return; }
-  $("regBtn").disabled = true;
-  try {
-    await set(push(ref(db, "waitlist")), { name, type, via: "form", createdAt: serverTimestamp() });
-    showDone("ተመዝግበዋል!");
-  } catch { err.textContent = "ምዝገባው አልተሳካም። እንደገና ይሞክሩ።"; $("regBtn").disabled = false; }
-});
 
 function showDone(title) {
   $("start").style.display = "none"; $("profile").style.display = "none";
   $("doneTitle").textContent = title; $("done").style.display = "block";
 }
 
-/* Google */
 $("googleBtn").addEventListener("click", async () => {
   $("gErr").textContent = "";
   const p = new GoogleAuthProvider();
