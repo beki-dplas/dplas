@@ -39,18 +39,29 @@ header{background:#0f172a;color:#fff;padding:14px 16px;position:sticky;top:0;z-i
 .empty{text-align:center;padding:30px 16px}
 .empty p{font-size:15px;line-height:1.6;margin:10px 0 0}
 .btn{padding:9px 14px;border:none;border-radius:8px;font-size:13px;font-weight:bold;cursor:pointer}
+.btn:disabled{opacity:.5}
 .btn-primary{background:#0f766e;color:#fff}
 .btn-outline{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
 .btn-danger{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
 .btn-full{width:100%;padding:12px;font-size:15px;margin-top:10px}
-.bm{position:absolute;top:10px;right:10px;background:none;border:0;padding:4px;cursor:pointer}
-.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:6px;background:#e0f2fe;color:#0369a1;font-weight:bold;margin-bottom:6px}
+.bm{position:absolute;top:10px;right:10px;background:none;border:0;padding:4px;cursor:pointer;z-index:2}
+.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:6px;background:#e0f2fe;color:#0369a1;font-weight:bold}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#94a3b8;margin-right:4px}
 .dot.on{background:#10b981}
 .last-seen{font-size:12px;color:#475569;margin-bottom:8px}
 label{display:block;font-size:13px;font-weight:bold;margin:10px 0 4px}
 input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;background:#fff}
 textarea{min-height:70px}
+.ph{width:100%;height:170px;object-fit:cover;border-radius:10px;margin-bottom:8px;background:#e2e8f0;display:block}
+.avatar{width:72px;height:72px;border-radius:50%;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:30px;color:#475569;overflow:hidden;flex:none}
+.avatar.sm{width:36px;height:36px;font-size:16px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px 6px;background:#0f172a}
+.gal img{flex:0 0 100%;width:100%;max-height:60vh;object-fit:contain;scroll-snap-align:center}
+.cnt{text-align:center;font-size:12px;color:#475569;margin-bottom:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.grid4 div{position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:#e2e8f0}
+.grid4 img{width:100%;height:100%;object-fit:cover}
+.grid4 button{position:absolute;top:2px;right:2px;background:rgba(15,23,42,.7);color:#fff;border:0;border-radius:50%;width:20px;height:20px;font-size:12px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:#fff;border-top:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;z-index:20}
 .nav-btn{background:none;border:none;color:#64748b;height:64px;display:flex;align-items:center;justify-content:center}
 .nav-btn.active{color:#0f766e}
@@ -61,7 +72,7 @@ textarea{min-height:70px}
 .modal-box{background:#fff;max-width:500px;margin:20px auto;border-radius:14px;padding:16px}
 .full{display:none;position:fixed;inset:0;background:#fff;z-index:40;overflow-y:auto}
 .full.active{display:block}
-.fbar{position:sticky;top:0;background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fbar{position:sticky;top:0;background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:3}
 .fbody{max-width:520px;margin:0 auto;padding:14px}
 .chat-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;height:260px;overflow-y:auto;margin:10px 0;display:flex;flex-direction:column;gap:8px}
 .msg{max-width:80%;padding:8px 11px;border-radius:10px;font-size:14px;word-break:break-word}
@@ -69,7 +80,7 @@ textarea{min-height:70px}
 .msg.them{align-self:flex-start;background:#e2e8f0}
 .msg-meta{font-size:11px;text-align:right;margin-top:3px;color:#475569}
 .seen{color:#0284c7;font-weight:bold}
-.row{display:flex;gap:6px}
+.row{display:flex;gap:6px;align-items:center}
 .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;cursor:pointer}
 .tabs{display:flex;gap:6px;margin-bottom:10px}
 .tabs .btn{flex:1}
@@ -101,6 +112,11 @@ textarea{min-height:70px}
   <div id="page-post" class="page">
     <div class="card">
       <h3 style="margin-top:0">አዲስ ምርት / ፍላጎት ፖስት አድርግ</h3>
+      <label>Photos (4 ፎቶ ግዴታ)</label>
+      <button class="btn btn-outline btn-full" id="upBtn" style="margin-top:0">📷 Upload photo</button>
+      <input id="upInput" type="file" accept="image/*" multiple style="display:none" />
+      <div class="grid4" id="postGrid"></div>
+      <div class="cnt" id="phCount" style="margin-top:6px">0/4</div>
       <label>የአካውንት ስም / የፋብሪካ ስም</label>
       <input id="postOrg" type="text" maxlength="80" />
       <label>ሚና</label>
@@ -141,14 +157,15 @@ textarea{min-height:70px}
   <button class="nav-btn" data-target="me"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
 </nav>
 
-<!-- Full-screen post details -->
 <div id="detailFull" class="full">
   <div class="fbar">
     <button class="btn btn-outline" id="closeDetailBtn">← ተመለስ</button>
     <button class="bm" id="dBm" style="position:static"></button>
   </div>
   <div class="fbody">
-    <span class="badge" id="mRole"></span>
+    <div class="gal" id="gal"></div>
+    <div class="cnt" id="gCnt"></div>
+    <div class="row" style="margin-bottom:6px"><div class="avatar sm" id="mAv"></div><span class="badge" id="mRole"></span></div>
     <h2 id="mOrg" style="margin:6px 0 2px"></h2>
     <div class="last-seen"><span class="dot" id="mDot"></span><span id="mLastSeen"></span></div>
     <p id="mShort" style="font-weight:bold;margin:6px 0"></p>
@@ -159,7 +176,6 @@ textarea{min-height:70px}
   </div>
 </div>
 
-<!-- Chat -->
 <div id="chatModal" class="modal"><div class="modal-box">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
     <div><strong id="chatPartnerName"></strong>
@@ -171,7 +187,6 @@ textarea{min-height:70px}
   <div class="last-seen" style="margin:8px 0 0">ℹ️ ውይይቱ የሚታየው ለሁለታችሁ ብቻ ነው። ሪፖርት (🚩) ካደረጋችሁ ብቻ አስተዳዳሪው ያነበዋል።</div>
 </div></div>
 
-<!-- Admin (full screen) -->
 <div id="adminFull" class="full">
   <div class="fbar"><button class="btn btn-outline" id="admBack">← ተመለስ</button><strong>👑 አስተዳዳሪ</strong><span></span></div>
   <div class="fbody" id="admBody"></div>
@@ -203,7 +218,7 @@ textarea{min-height:70px}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, set, push, get, onValue, update, remove, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getDatabase, ref, set, push, get, onValue, update, remove, query, limitToLast, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const app = initializeApp({
@@ -226,7 +241,7 @@ $("postRole").innerHTML = opts(ROLES); $("profRole").innerHTML = opts(ROLES); $(
 
 const pages = { home: $("page-home"), saved: $("page-saved"), post: $("page-post"), inbox: $("page-inbox"), me: $("page-me") };
 const navBtns = document.querySelectorAll(".nav-btn");
-let me = null, authUser = null, posts = [], inboxData = {}, saved = {};
+let me = null, authUser = null, posts = [], inboxData = {}, saved = {}, postImgs = [];
 let pendingAction = null, selectedPost = null, chat = null, adm = null;
 let presenceUnsub = null, inboxUnsub = null, detailUnsub = null, bannedUnsub = null, savedUnsub = null;
 
@@ -236,6 +251,44 @@ const roomId = (a, b) => [a, b].sort().join("_");
 const isAdmin = () => me && me.uid === ADMIN_UID;
 const isValidPhone = p => /^(\+251|251|0)?[79]\d{8}$/.test(p.replace(/[\s-]/g, ""));
 const bmIcon = on => `<svg width="24" height="24" viewBox="0 0 24 24" fill="${on ? "#0f766e" : "none"}" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
+
+/* ---------- PHOTO HELPERS ---------- */
+const IMG_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
+function mkImg(src, cls) {
+  if (typeof src !== "string" || !IMG_RE.test(src)) return null;
+  const i = document.createElement("img"); i.className = cls || ""; i.src = src; return i;
+}
+function setAvatar(el, photo, name) {
+  el.innerHTML = "";
+  const im = mkImg(photo, "");
+  if (im) { im.style.cssText = "width:100%;height:100%;object-fit:cover"; el.appendChild(im); }
+  else el.textContent = (String(name || "?").trim().charAt(0) || "?").toUpperCase();
+}
+function loadImg(file) {
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(file), i = new Image();
+    i.onload = () => { URL.revokeObjectURL(u); res(i); };
+    i.onerror = () => { URL.revokeObjectURL(u); rej(); };
+    i.src = u;
+  });
+}
+function toJpeg(img, max, q, limit) {
+  const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.round(img.naturalWidth * s), h = Math.round(img.naturalHeight * s);
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  c.getContext("2d").drawImage(img, 0, 0, w, h);
+  let out = c.toDataURL("image/jpeg", q);
+  while (out.length > limit && q > 0.3) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+  return out;
+}
+function squareJpeg(img, size, q) {
+  const m = Math.min(img.naturalWidth, img.naturalHeight), sx = (img.naturalWidth - m) / 2, sy = (img.naturalHeight - m) / 2;
+  const c = document.createElement("canvas"); c.width = c.height = size;
+  c.getContext("2d").drawImage(img, sx, sy, m, m, 0, 0, size, size);
+  let out = c.toDataURL("image/jpeg", q);
+  while (out.length > 35000 && q > 0.3) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+  return out;
+}
 
 function seenText(p) {
   if (!p) return { on: false, text: "—" };
@@ -281,10 +334,7 @@ $("saveProfileBtn").addEventListener("click", async () => {
   const name = $("profName").value.trim(), role = $("profRole").value, country = $("profCountry").value;
   if (!name) { $("profErr").textContent = "እባክዎ ስም ያስገቡ።"; return; }
   try {
-    await update(ref(db), {
-      [`users/${authUser.uid}`]: { name, role, country },
-      [`userPrivate/${authUser.uid}`]: privateData(authUser)
-    });
+    await update(ref(db), { [`users/${authUser.uid}`]: { name, role, country }, [`userPrivate/${authUser.uid}`]: privateData(authUser) });
     me = { uid: authUser.uid, name, role, country };
     $("profileModal").classList.remove("active");
     afterLogin();
@@ -338,10 +388,7 @@ function switchPage(target) {
   Object.keys(pages).forEach(k => pages[k].classList.toggle("active", k === target));
   if (target === "home") renderFeed();
   if (target === "saved") renderSaved();
-  if (target === "post") {
-    $("postOrg").value = me.name; $("postRole").value = me.role;
-    $("postAddress").value = ""; $("postErr").textContent = "";
-  }
+  if (target === "post") { $("postOrg").value = me.name; $("postRole").value = me.role; $("postErr").textContent = ""; renderGrid(); }
   if (target === "inbox") renderInbox();
   if (target === "me") renderProfile();
   window.scrollTo(0, 0);
@@ -349,7 +396,7 @@ function switchPage(target) {
 navBtns.forEach(b => b.addEventListener("click", () => switchPage(b.dataset.target)));
 
 /* ---------- POSTS ---------- */
-onValue(ref(db, "posts"), s => {
+onValue(query(ref(db, "posts"), limitToLast(60)), s => {
   posts = Object.entries(s.val() || {}).map(([id, p]) => ({ id, ...p })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   renderFeed(); renderSaved();
   if (pages.me.classList.contains("active") && me) renderProfile();
@@ -364,12 +411,12 @@ function renderCards(list, el, emptyHtml) {
     const c = document.createElement("div");
     c.className = "card";
     c.innerHTML = `<button class="bm">${bmIcon(!!saved[p.id])}</button><h4 class="card-title">${escapeHtml(p.org)}</h4><p class="card-sub">${escapeHtml(p.shortDesc)}</p><button class="btn btn-primary go">ለበለጠ መረጃ</button>`;
+    const im = mkImg(p.thumb, "ph"); if (im) { im.onclick = () => openDetails(p); c.insertBefore(im, c.querySelector(".card-title")); }
     c.querySelector(".go").addEventListener("click", () => openDetails(p));
     c.querySelector(".bm").addEventListener("click", () => toggleSave(p.id));
     el.appendChild(c);
   });
 }
-
 function renderFeed() {
   const q = $("searchInput").value.trim().toLowerCase();
   const list = posts.filter(p => !q || `${p.org} ${p.shortDesc} ${p.address} ${p.role}`.toLowerCase().includes(q));
@@ -386,27 +433,73 @@ function toggleSave(id) {
   (saved[id] ? remove(r) : set(r, true)).catch(() => alert("አልተሳካም።"));
 }
 
+/* ---------- POST FORM + PHOTOS ---------- */
+function renderGrid() {
+  const g = $("postGrid"); g.innerHTML = "";
+  postImgs.forEach((x, i) => {
+    const d = document.createElement("div"), im = mkImg(x.thumb);
+    if (im) d.appendChild(im);
+    const b = document.createElement("button"); b.textContent = "✕";
+    b.onclick = () => { postImgs.splice(i, 1); renderGrid(); };
+    d.appendChild(b); g.appendChild(d);
+  });
+  $("phCount").textContent = postImgs.length + "/4";
+  $("upBtn").disabled = postImgs.length >= 4;
+}
+$("upBtn").addEventListener("click", () => $("upInput").click());
+$("upInput").addEventListener("change", async e => {
+  const files = [...e.target.files]; e.target.value = "";
+  $("postErr").textContent = "";
+  for (const f of files.slice(0, 4 - postImgs.length)) {
+    try { const img = await loadImg(f); postImgs.push({ full: toJpeg(img, 800, 0.6, 150000), thumb: toJpeg(img, 200, 0.5, 14000) }); }
+    catch { $("postErr").textContent = "አንዱ ፎቶ አልተነበበም።"; }
+  }
+  renderGrid();
+});
+
 $("submitPostBtn").addEventListener("click", async () => {
   const org = $("postOrg").value.trim(), role = $("postRole").value, shortDesc = $("postShort").value.trim();
   const address = $("postAddress").value.trim(), phone = $("postPhone").value.trim(), fullDesc = $("postFull").value.trim();
   const err = $("postErr"); err.textContent = "";
   if (me.banned) { err.textContent = "አካውንትዎ ታግዷል።"; return; }
+  if (postImgs.length !== 4) { err.textContent = "በትክክል 4 ፎቶ ማስገባት አለብዎት።"; return; }
   if (!org || !shortDesc || !address) { err.textContent = "እባክዎ ስም፣ አጭር መግለጫ እና አድራሻ ያስገቡ።"; return; }
   if (phone && !isValidPhone(phone)) { err.textContent = "ስልክ ቁጥሩ ትክክል አይደለም (ለምሳሌ 0911223344)።"; return; }
+  const btn = $("submitPostBtn"); btn.disabled = true; btn.textContent = "ፎቶዎች እየተላኩ ነው...";
   try {
-    await set(push(ref(db, "posts")), { ownerUid: me.uid, org, role, shortDesc, address, phone: phone || "በቻት ያነጋግሩ", fullDesc: fullDesc || shortDesc, createdAt: serverTimestamp() });
-    $("postShort").value = ""; $("postFull").value = ""; $("postPhone").value = "";
+    const id = push(ref(db, "posts")).key;
+    await update(ref(db), {
+      [`posts/${id}`]: { ownerUid: me.uid, org, role, shortDesc, address, phone: phone || "በቻት ያነጋግሩ", fullDesc: fullDesc || shortDesc, thumb: postImgs[0].thumb, createdAt: serverTimestamp() },
+      [`postPhotos/${id}`]: { ownerUid: me.uid, p0: postImgs[0].full, p1: postImgs[1].full, p2: postImgs[2].full, p3: postImgs[3].full }
+    });
+    postImgs = []; renderGrid();
+    $("postShort").value = ""; $("postFull").value = ""; $("postPhone").value = ""; $("postAddress").value = "";
     switchPage("home");
-  } catch { err.textContent = "ፖስቱን ማስቀመጥ አልተቻለም።"; }
+  } catch { err.textContent = "ፖስቱን ማስቀመጥ አልተቻለም። ኢንተርኔትዎን ያረጋግጡና እንደገና ይሞክሩ።"; }
+  btn.disabled = false; btn.textContent = "ፖስት አድርግ";
 });
 
-/* ---------- DETAILS (full screen) ---------- */
+/* ---------- DETAILS (full screen + gallery) ---------- */
+function updCnt() { const g = $("gal"), n = g.children.length; $("gCnt").textContent = n > 1 ? `${Math.min(n, Math.round(g.scrollLeft / Math.max(1, g.clientWidth)) + 1)}/${n}` : ""; }
+$("gal").addEventListener("scroll", updCnt);
+
 function openDetails(p) {
   selectedPost = p;
   $("mRole").textContent = p.role || "አባል"; $("mOrg").textContent = p.org || "";
   $("mShort").textContent = p.shortDesc || ""; $("mFull").textContent = p.fullDesc || "";
   $("mAddress").textContent = p.address || ""; $("mPhone").textContent = p.phone || "";
   $("mLastSeen").textContent = "…"; $("dBm").innerHTML = bmIcon(!!saved[p.id]);
+  setAvatar($("mAv"), null, p.org);
+  get(ref(db, `users/${p.ownerUid}`)).then(s => { if (selectedPost && selectedPost.id === p.id) setAvatar($("mAv"), (s.val() || {}).photo, p.org); }).catch(() => {});
+  const gal = $("gal"); gal.innerHTML = ""; $("gCnt").textContent = "";
+  const t = mkImg(p.thumb); if (t) gal.appendChild(t); gal.style.display = t ? "flex" : "none";
+  get(ref(db, `postPhotos/${p.id}`)).then(s => {
+    const d = s.val(); if (!d || !selectedPost || selectedPost.id !== p.id) return;
+    gal.innerHTML = "";
+    ["p0", "p1", "p2", "p3"].forEach(k => { const im = mkImg(d[k]); if (im) gal.appendChild(im); });
+    if (gal.children.length) gal.style.display = "flex";
+    gal.scrollLeft = 0; updCnt();
+  }).catch(() => {});
   detailUnsub && detailUnsub();
   detailUnsub = onValue(ref(db, `presence/${p.ownerUid}`), s => { const st = seenText(s.val()); $("mLastSeen").textContent = st.text; $("mDot").classList.toggle("on", st.on); });
   $("detailFull").classList.add("active"); $("detailFull").scrollTop = 0;
@@ -495,7 +588,17 @@ function renderInbox() {
 /* ---------- MY ACCOUNT ---------- */
 function renderProfile() {
   if (!me) return;
-  $("profileCard").innerHTML = `<span class="badge">${escapeHtml(me.role)}</span><h3 style="margin:6px 0">${escapeHtml(me.name)}</h3><p style="font-size:14px;margin:4px 0"><strong>ሀገር፦</strong> ${escapeHtml(me.country || "—")}</p>`;
+  $("profileCard").innerHTML = `<div class="row" style="gap:12px"><div class="avatar" id="myAv"></div><div><span class="badge">${escapeHtml(me.role)}</span><h3 style="margin:6px 0">${escapeHtml(me.name)}</h3><div style="font-size:14px"><strong>ሀገር፦</strong> ${escapeHtml(me.country || "—")}</div></div></div><button class="btn btn-outline btn-full" id="chPhoto">📷 Change photo</button><input id="phInput" type="file" accept="image/*" style="display:none" /><div class="err" id="phErr"></div>`;
+  setAvatar($("myAv"), me.photo, me.name);
+  $("chPhoto").onclick = () => $("phInput").click();
+  $("phInput").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const data = squareJpeg(await loadImg(f), 200, 0.7);
+      await set(ref(db, `users/${me.uid}/photo`), data);
+      me.photo = data; renderProfile();
+    } catch { $("phErr").textContent = "ፎቶው አልተቀመጠም። እንደገና ይሞክሩ።"; }
+  };
   if (isAdmin() && !$("adminBox").innerHTML) {
     $("adminBox").innerHTML = `<button class="btn btn-primary btn-full" id="adminOpen" style="margin:0 0 8px">👑 የአስተዳዳሪ ፓነል</button>`;
     $("adminOpen").addEventListener("click", openAdmin);
@@ -506,7 +609,10 @@ function renderProfile() {
   mine.forEach(p => {
     const d = document.createElement("div"); d.className = "card";
     d.innerHTML = `<strong>${escapeHtml(p.org)}</strong><div class="card-sub" style="margin:4px 0 10px">${escapeHtml(p.shortDesc)}</div><button class="btn btn-danger">🗑 ሰርዝ</button>`;
-    d.querySelector("button").addEventListener("click", async () => { if (confirm("ይህ ፖስት ይሰረዝ?")) await remove(ref(db, `posts/${p.id}`)).catch(() => alert("መሰረዝ አልተቻለም።")); });
+    const im = mkImg(p.thumb, "ph"); if (im) { im.style.height = "100px"; d.insertBefore(im, d.firstChild); }
+    d.querySelector("button").addEventListener("click", async () => {
+      if (confirm("ይህ ፖስት ይሰረዝ?")) await update(ref(db), { [`posts/${p.id}`]: null, [`postPhotos/${p.id}`]: null }).catch(() => alert("መሰረዝ አልተቻለም።"));
+    });
     el.appendChild(d);
   });
 }
@@ -515,7 +621,7 @@ function renderProfile() {
 async function banUser(uid, name) {
   if (!confirm(`${name} ይታገድ? ፖስቶቹም ይሰረዛሉ።`)) return false;
   const upd = { [`banned/${uid}`]: true };
-  posts.filter(p => p.ownerUid === uid).forEach(p => upd[`posts/${p.id}`] = null);
+  posts.filter(p => p.ownerUid === uid).forEach(p => { upd[`posts/${p.id}`] = null; upd[`postPhotos/${p.id}`] = null; });
   await update(ref(db), upd);
   return true;
 }
@@ -547,7 +653,8 @@ function renderAdmin() {
     if (!users.length) l.innerHTML = `<div class="card-sub">ገና ሌላ አካውንት የለም።</div>`;
     users.forEach(([uid, u]) => {
       const d = document.createElement("div"); d.className = "item";
-      d.innerHTML = `<div><strong>${escapeHtml(u.name)}</strong>${adm.banned[uid] ? " 🚫" : ""}<div style="font-size:12px;color:#475569">${escapeHtml(u.role)} · ${escapeHtml(u.country || "")}</div></div><span>›</span>`;
+      d.innerHTML = `<div class="row" style="gap:10px"><div class="avatar sm"></div><div><strong>${escapeHtml(u.name)}</strong>${adm.banned[uid] ? " 🚫" : ""}<div style="font-size:12px;color:#475569">${escapeHtml(u.role)} · ${escapeHtml(u.country || "")}</div></div></div><span>›</span>`;
+      setAvatar(d.querySelector(".avatar"), u.photo, u.name);
       d.onclick = () => { adm.view = uid; renderAdmin(); };
       l.appendChild(d);
     });
@@ -565,7 +672,7 @@ function renderAdmin() {
 function renderAccount(uid) {
   const u = adm.users[uid] || {}, p = adm.priv[uid] || {}, banned = !!adm.banned[uid];
   const mine = posts.filter(x => x.ownerUid === uid);
-  $("admBody").innerHTML = `<h3 style="margin:0 0 8px">${escapeHtml(u.name)} ${banned ? "🚫" : ""}</h3>
+  $("admBody").innerHTML = `<div class="row" style="gap:12px"><div class="avatar" id="acAv"></div><h3 style="margin:0">${escapeHtml(u.name)} ${banned ? "🚫" : ""}</h3></div>
     <div class="kv"><b>ሚና፦</b> ${escapeHtml(u.role)}</div>
     <div class="kv"><b>ሀገር፦</b> ${escapeHtml(u.country || "—")}</div>
     <div class="kv"><b>Google ኢሜይል፦</b> ${escapeHtml(p.email || "—")}</div>
@@ -574,6 +681,7 @@ function renderAccount(uid) {
     <div class="kv"><b>UID፦</b> <span style="font-size:11px;word-break:break-all">${escapeHtml(uid)}</span></div>
     <button class="btn ${banned ? "btn-outline" : "btn-danger"} btn-full" id="acBan">${banned ? "እገዳውን አንሳ" : "አካውንቱን አግድ"}</button>
     <h4 style="margin:16px 0 8px">ፖስቶች (${mine.length})</h4><div id="acPosts"></div>`;
+  setAvatar($("acAv"), u.photo, u.name);
   $("acBan").onclick = async () => {
     try {
       if (banned) { await remove(ref(db, `banned/${uid}`)); delete adm.banned[uid]; }
@@ -586,7 +694,9 @@ function renderAccount(uid) {
   mine.forEach(x => {
     const d = document.createElement("div"); d.className = "item"; d.style.cursor = "default";
     d.innerHTML = `<div><strong>${escapeHtml(x.org)}</strong><div style="font-size:12px;color:#475569">${escapeHtml(x.shortDesc)}</div></div><button class="btn btn-danger">🗑</button>`;
-    d.querySelector("button").onclick = async () => { if (confirm("ይህ ፖስት ይሰረዝ?")) { try { await remove(ref(db, `posts/${x.id}`)); setTimeout(renderAdmin, 400); } catch { alert("አልተሳካም።"); } } };
+    d.querySelector("button").onclick = async () => {
+      if (confirm("ይህ ፖስት ይሰረዝ?")) { try { await update(ref(db), { [`posts/${x.id}`]: null, [`postPhotos/${x.id}`]: null }); setTimeout(renderAdmin, 400); } catch { alert("አልተሳካም።"); } }
+    };
     el.appendChild(d);
   });
 }
